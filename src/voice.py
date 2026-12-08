@@ -9,9 +9,10 @@ from pathlib import Path
 
 import edge_tts
 
-FR_VOICE = "fr-FR-HenriNeural"
+FR_VOICE = "fr-FR-RemyMultilingualNeural"
+FR_FALLBACK = "fr-FR-HenriNeural"
 AR_VOICE = "ar-SA-HamedNeural"
-FR_RATE = "-6%"
+FR_RATE = "-10%"
 AR_RATE = "-10%"
 SALAWAT_AR = "صلى الله عليه وسلم"
 NAMES = {"bukhari": ("البخاري", "Al-Bukhârî"), "muslim": ("مسلم", "Muslim")}
@@ -89,7 +90,12 @@ def synthesize(h, workdir):
         else:
             mp3 = workdir / f"seg{i:02d}.mp3"
             voice, rate = (AR_VOICE, AR_RATE) if lang == "ar" else (FR_VOICE, FR_RATE)
-            words = asyncio.run(_tts(text, voice, rate, mp3))
+            try:
+                words = asyncio.run(_tts(text, voice, rate, mp3))
+            except Exception:
+                if lang != "fr":
+                    raise
+                words = asyncio.run(_tts(text, FR_FALLBACK, rate, mp3))
             _to_wav(mp3, wav)
             dur = _duration(wav)
             if lang == "ar" or not words:
