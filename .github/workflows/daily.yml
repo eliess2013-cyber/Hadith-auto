@@ -1,0 +1,61 @@
+name: Hadiths du jour
+
+on:
+  schedule:
+    # 03:30 UTC = 04:30 à Paris (hiver) / 05:30 (été). Make lit le manifest à 06:15.
+    - cron: "30 3 * * *"
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "Date AAAA-MM-JJ (vide = aujourd'hui)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Outils (ffmpeg, polices)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core fonts-noto-core >/dev/null
+          pip install -q -r requirements.txt
+
+      - name: Fabriquer les 3 vidéos
+        run: |
+          DATE_ARG=""
+          if [ -n "${{ inputs.date }}" ]; then DATE_ARG="--date ${{ inputs.date }}"; fi
+          python src/build.py --out out --count 3 $DATE_ARG \
+            --base-url "https://github.com/${{ github.repository }}/releases/download/daily"
+
+      - name: Publier sur la release "daily"
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view daily >/dev/null 2>&1 || gh release create daily --title "Vidéos du jour" --notes "Remplacées chaque jour automatiquement."
+          for a in $(gh release view daily --json assets -q '.assets[].name'); do
+            gh release delete-asset daily "$a" -y
+          done
+          gh release upload daily out/*.mp4 out/manifest.json --clobber
+
+      - name: Retenir les hadiths déjà publiés
+        run: |
+          git config user.name "hadith-bot"
+          git config user.email "hadith-bot@users.noreply.github.com"
+          git add data/used.json
+          git commit -m "Hadiths utilisés : $(date -u +%F)" || echo "rien à enregistrer"
+          git push
