@@ -17,7 +17,7 @@ SALAWAT_AR = "صلى الله عليه وسلم"
 NAMES = {"bukhari": ("البخاري", "Al-Bukhârî"), "muslim": ("مسلم", "Muslim")}
 SR = 24000
 
-_SALAWAT = re.compile(r"\s*\(?\s*ﷺ\s*\)?|\s*\((?:paix et (?:bénédictions|salut)[^)]*)\)", re.I)
+_SALAWAT = re.compile(r"\s*\(?\s*ﷺ\s*\)?|\s*\((?:sur lui )?(?:la )?(?:paix|prière|salut)[^)]*\)", re.I)
 
 
 def _split_salawat(text):

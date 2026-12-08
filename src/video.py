@@ -27,6 +27,10 @@ def group_words(timeline):
     """Regroupe les mots en petites lignes faciles à lire."""
     chunks, cur = [], []
     for s, e, w in timeline:
+        # une pause dans la voix = nouvelle ligne de sous-titre
+        if cur and s - cur[-1][1] > 0.22:
+            chunks.append(cur)
+            cur = []
         cur.append((s, e, w))
         text = " ".join(x[2] for x in cur)
         if len(cur) >= MAX_WORDS or len(text) >= MAX_CHARS or re.search(r"[.!?:;,»]$", w) or w == "ﷺ":
@@ -91,7 +95,7 @@ def render(voice_wav, timeline, duration, reference, background, out_path, workd
         "-i", str(voice_wav),
         "-map", "0:v", "-map", "1:a",
         "-vf", vf, "-af", af, "-t", f"{total:.2f}",
-        "-r", "30", "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p",
+        "-r", "30", "-c:v", "libx264", "-preset", "medium", "-crf", "24", "-maxrate", "5M", "-bufsize", "10M", "-pix_fmt", "yuv420p",
         "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart",
         str(out_path),
     ], check=True)
