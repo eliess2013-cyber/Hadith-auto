@@ -70,11 +70,17 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     Path(path).write_text(header + "\n".join(lines) + "\n", encoding="utf-8")
 
 
-def pick_background(bg_dir, seed=None):
+def pick_background(bg_dir, history=(), seed=None):
+    """Choisit le fond le moins récemment utilisé (jamais deux fois de suite)."""
     clips = sorted(Path(bg_dir).glob("*.mp4"))
     if not clips:
         raise RuntimeError("Aucun fond vidéo dans backgrounds/")
-    return random.Random(seed).choice(clips)
+    rng = random.Random(seed)
+    def last_use(c):
+        names = list(history)
+        return max((i for i, n in enumerate(names) if n == c.name), default=-1)
+    rng.shuffle(clips)
+    return min(clips, key=last_use)
 
 
 def render(voice_wav, timeline, duration, reference, background, out_path, workdir):
@@ -91,7 +97,7 @@ def render(voice_wav, timeline, duration, reference, background, out_path, workd
     af = f"apad,atrim=0:{total:.2f},afade=t=out:st={total - 0.8:.2f}:d=0.8,loudnorm=I=-14:TP=-1.5:LRA=11"
     subprocess.run([
         "ffmpeg", "-y", "-loglevel", "error",
-        "-stream_loop", "-1", "-i", str(background),
+        "-stream_loop", "-1", "-ss", f"{random.uniform(0, 6):.2f}", "-i", str(background),
         "-i", str(voice_wav),
         "-map", "0:v", "-map", "1:a",
         "-vf", vf, "-af", af, "-t", f"{total:.2f}",

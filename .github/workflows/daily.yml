@@ -52,6 +52,8 @@ jobs:
 
       - name: Fabriquer les 3 vidéos
         if: steps.check.outputs.skip != 'true'
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
         run: |
           DATE_ARG=""
           if [ -n "${{ inputs.date }}" ]; then DATE_ARG="--date ${{ inputs.date }}"; fi
@@ -74,6 +76,6 @@ jobs:
         run: |
           git config user.name "hadith-bot"
           git config user.email "hadith-bot@users.noreply.github.com"
-          git add data/used.json
+          git add data/used.json data/backgrounds_history.json
           git commit -m "Hadiths utilisés : $(date -u +%F)" || echo "rien à enregistrer"
           git pull --rebase -q origin main && git push

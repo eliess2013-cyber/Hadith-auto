@@ -34,9 +34,10 @@ def _split_salawat(text):
     return segs
 
 
-def build_script(h):
+def build_script(h, intro=""):
     """Liste de segments (langue, texte prononcé, texte affiché) ou ('pause', secondes, '')."""
-    segs = [("fr", "D'après", "D'après")]
+    segs = [("fr", intro, intro), ("pause", 0.25, "")] if intro else []
+    segs.append(("fr", "D'après", "D'après"))
     for i, s in enumerate(h["sources"]):
         if i:
             segs.append(("fr", "et", "et"))
@@ -78,11 +79,11 @@ def _duration(path):
     return float(out.strip())
 
 
-def synthesize(h, workdir):
+def synthesize(h, workdir, intro=""):
     workdir = Path(workdir)
     workdir.mkdir(parents=True, exist_ok=True)
     pieces, timeline, t = [], [], 0.0
-    for i, (lang, text, disp) in enumerate(build_script(h)):
+    for i, (lang, text, disp) in enumerate(build_script(h, intro)):
         wav = workdir / f"seg{i:02d}.wav"
         if lang == "pause":
             _silence(wav, text)

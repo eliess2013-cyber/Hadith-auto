@@ -11,12 +11,23 @@ from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(Path(__file__).parent))
 import hadiths  # noqa: E402
+import eleven  # noqa: E402
 import video  # noqa: E402
 import voice  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 PARIS = ZoneInfo("Europe/Paris")
 SLOTS = ["07:00", "12:00", "20:00"]
+INTROS = [
+    "Un rappel pour ta journée.",
+    "Écoute bien ce hadith.",
+    "Voici une parole du Prophète à méditer.",
+    "Prends trente secondes pour ce rappel.",
+    "Un hadith qui fait du bien au cœur.",
+    "Arrête-toi un instant, et écoute.",
+    "Une perle de la Sunna pour aujourd'hui.",
+    "Ce hadith, beaucoup ne le connaissent pas.",
+]
 HASHTAGS = "#hadith #islam #sunnah #rappel #prophete #muslim #islamfrance"
 NAMES = {"bukhari": "Al-Bukhârî", "muslim": "Muslim"}
 
@@ -54,6 +65,8 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     used_path = ROOT / "data" / "used.json"
     used = hadiths.load_used(used_path)
+    hist_path = ROOT / "data" / "backgrounds_history.json"
+    history = json.loads(hist_path.read_text()) if hist_path.exists() else []
 
     candidates = hadiths.pick(args.count * 3, used, seed=today.toordinal())
     items = []
@@ -62,13 +75,22 @@ def main():
             break
         i = len(items)
         work = out / f"work{h['id']}"
+        intro = INTROS[(today.toordinal() * 3 + i) % len(INTROS)]
         try:
-            wav, timeline, dur = voice.synthesize(h, work)
+            if eleven.available():
+                try:
+                    wav, timeline, dur = eleven.synthesize(h, work, intro)
+                except Exception as e:  # quota épuisé, réseau… : on garde la voix gratuite
+                    print(f"ElevenLabs indisponible ({e}), voix gratuite utilisée", flush=True)
+                    wav, timeline, dur = voice.synthesize(h, work, intro)
+            else:
+                wav, timeline, dur = voice.synthesize(h, work, intro)
         except Exception as e:  # un hadith qui pose problème : on passe au suivant
             print(f"Ignoré (voix) {h['id']}: {e}", flush=True)
             used.append(h["id"])
             continue
-        bg = video.pick_background(ROOT / "backgrounds", seed=today.toordinal() * 10 + i)
+        bg = video.pick_background(ROOT / "backgrounds", history, seed=today.toordinal() * 10 + i)
+        history.append(bg.name)
         name = f"hadith-{today.isoformat()}-{i + 1}.mp4"
         total = video.render(wav, timeline, dur, reference_line(h["sources"]), bg, out / name, work)
         hh, mm = map(int, SLOTS[i % len(SLOTS)].split(":"))
@@ -92,6 +114,7 @@ def main():
     manifest = {"date": today.isoformat(), "items": items}
     (out / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
     hadiths.save_used(used_path, used)
+    hist_path.write_text(json.dumps(history[-60:], indent=0))
 
 
 if __name__ == "__main__":
