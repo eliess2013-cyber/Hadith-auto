@@ -2,8 +2,10 @@ name: Hadiths du jour
 
 on:
   schedule:
-    # 03:30 UTC = 04:30 à Paris (hiver) / 05:30 (été). Make lit le manifest à 06:15.
-    - cron: "30 3 * * *"
+    # GitHub démarre parfois avec plus d'une heure de retard : on lance tôt (02:40 Paris),
+    # avec un second essai (03:50) si le premier a échoué. Make lit le manifest à 06:15.
+    - cron: "40 1 * * *"
+    - cron: "50 2 * * *"
   workflow_dispatch:
     inputs:
       date:
@@ -25,17 +27,31 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Déjà fait aujourd'hui ?
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TODAY=$(TZ=Europe/Paris date +%F)
+          if [ -z "${{ inputs.date }}" ] && gh release download daily -p manifest.json -O /tmp/m.json 2>/dev/null \
+             && grep -q "\"date\": \"$TODAY\"" /tmp/m.json; then
+            echo "Les vidéos du $TODAY existent déjà."; echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - uses: actions/setup-python@v5
+        if: steps.check.outputs.skip != 'true'
         with:
           python-version: "3.12"
 
       - name: Outils (ffmpeg, polices)
+        if: steps.check.outputs.skip != 'true'
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg fonts-dejavu-core fonts-noto-core >/dev/null
           pip install -q -r requirements.txt
 
       - name: Fabriquer les 3 vidéos
+        if: steps.check.outputs.skip != 'true'
         run: |
           DATE_ARG=""
           if [ -n "${{ inputs.date }}" ]; then DATE_ARG="--date ${{ inputs.date }}"; fi
@@ -43,6 +59,7 @@ jobs:
             --base-url "https://github.com/${{ github.repository }}/releases/download/daily"
 
       - name: Publier sur la release "daily"
+        if: steps.check.outputs.skip != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -53,6 +70,7 @@ jobs:
           gh release upload daily out/*.mp4 out/manifest.json --clobber
 
       - name: Retenir les hadiths déjà publiés
+        if: steps.check.outputs.skip != 'true'
         run: |
           git config user.name "hadith-bot"
           git config user.email "hadith-bot@users.noreply.github.com"

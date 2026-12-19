@@ -27,7 +27,7 @@ def _split_salawat(text):
     segs = []
     for i, p in enumerate(parts):
         p = p.strip()
-        if p:
+        if re.search(r"[A-Za-zÀ-ÿ0-9]", p):  # ignore les bouts sans lettres (ex. « » seuls)
             segs.append(("fr", p, p))
         if i < len(parts) - 1:
             segs.append(("ar", SALAWAT_AR, "ﷺ"))

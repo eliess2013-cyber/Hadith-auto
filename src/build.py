@@ -55,11 +55,19 @@ def main():
     used_path = ROOT / "data" / "used.json"
     used = hadiths.load_used(used_path)
 
-    chosen = hadiths.pick(args.count, used, seed=today.toordinal())
+    candidates = hadiths.pick(args.count * 3, used, seed=today.toordinal())
     items = []
-    for i, h in enumerate(chosen):
-        work = out / f"work{i}"
-        wav, timeline, dur = voice.synthesize(h, work)
+    for h in candidates:
+        if len(items) == args.count:
+            break
+        i = len(items)
+        work = out / f"work{h['id']}"
+        try:
+            wav, timeline, dur = voice.synthesize(h, work)
+        except Exception as e:  # un hadith qui pose problème : on passe au suivant
+            print(f"Ignoré (voix) {h['id']}: {e}", flush=True)
+            used.append(h["id"])
+            continue
         bg = video.pick_background(ROOT / "backgrounds", seed=today.toordinal() * 10 + i)
         name = f"hadith-{today.isoformat()}-{i + 1}.mp4"
         total = video.render(wav, timeline, dur, reference_line(h["sources"]), bg, out / name, work)
@@ -79,6 +87,8 @@ def main():
         used.append(h["id"])
         print(f"OK {name} ({total:.1f}s) – {h['title']}", flush=True)
 
+    if len(items) < args.count:
+        raise SystemExit(f"Seulement {len(items)} vidéos fabriquées")
     manifest = {"date": today.isoformat(), "items": items}
     (out / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
     hadiths.save_used(used_path, used)
