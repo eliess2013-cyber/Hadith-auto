@@ -25,7 +25,7 @@ jobs:
             [ -f "$dest" ] && continue
             echo "Téléchargement de $name"
             if curl -fsSL --retry 3 -o /tmp/raw.mp4 "$url"; then
-              ffmpeg -y -loglevel error -i /tmp/raw.mp4 -an \
+              ffmpeg -nostdin -y -loglevel error -i /tmp/raw.mp4 -an \
                 -vf "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=30" \
                 -c:v libx264 -preset medium -crf 22 -pix_fmt yuv420p -movflags +faststart "$dest"
               added=$((added+1))
