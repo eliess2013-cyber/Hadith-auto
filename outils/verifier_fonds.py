@@ -28,3 +28,6 @@ for slug in Path("outils/candidats.txt").read_text().split():
     res.append(r); time.sleep(.5)
 (o/"fonds.json").write_text(json.dumps(res, indent=0))
 subprocess.run(["ffmpeg","-nostdin","-y","-loglevel","error","-i",f"{o}/t%03d.jpg","-vf","tile=12x8",f"{o}/planche.jpg"])
+for r in res[:8]: print("DBG", json.dumps(r)[:400])
+t = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", s.get("https://mixkit.co/free-stock-video/waterfall-in-forest-2213/", timeout=30).text))
+print("DBG", len(t), [t[max(0,m.start()-120):m.end()+80] for m in re.finditer("Licen", t)][:5])
