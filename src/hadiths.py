@@ -111,9 +111,13 @@ def pick(count, used_ids, seed=None):
         except Exception:
             continue
         rng.shuffle(ids)
+        essais = 0
         for hid in ids:
             if hid in seen:
                 continue
+            if essais >= 10:
+                break
+            essais += 1
             seen.add(hid)
             try:
                 h = _get("hadeeths/one/", language=LANG, id=hid)
@@ -125,6 +129,9 @@ def pick(count, used_ids, seed=None):
                 continue
             if not (MIN_HADITH_CHARS <= len(text) <= MAX_HADITH_CHARS):
                 continue
+            title = _clean(h.get("title"))
+            if not textes.adapte(title, text):
+                continue
             item = {
                 "id": hid,
                 "title": _clean(h.get("title")),
@@ -135,13 +142,14 @@ def pick(count, used_ids, seed=None):
                 "explanation": textes.lecon(h.get("hints"), short_explanation(h.get("explanation"))),
                 "url": f"https://hadeethenc.com/fr/browse/hadith/{hid}",
             }
-            if len(text) > IDEAL_HADITH_CHARS:
-                reserve.append(item)
-                break
+            if len(text) > IDEAL_HADITH_CHARS or not textes.a_un_theme(title, text):
+                reserve.append(item)  # correct, mais on cherche d'abord court et parlant
+                continue
             chosen.append(item)
             if len(chosen) == count:
                 return chosen
             break  # un seul hadith par catégorie pour varier les thèmes
+    reserve.sort(key=lambda x: len(x["text"]) > IDEAL_HADITH_CHARS)
     chosen += reserve[:count - len(chosen)]
     if len(chosen) < count:
         raise RuntimeError(f"Seulement {len(chosen)} hadiths trouvés")

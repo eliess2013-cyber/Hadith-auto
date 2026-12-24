@@ -101,6 +101,7 @@ def main():
         })
         used.append(h["id"])
         accroches.append(intro)
+        print(f"TEXTE | {intro} | {h['text']} | {h['explanation']} | {h['fin']}", flush=True)
         print(f"OK {name} ({total:.1f}s) – {h['title']}", flush=True)
 
     if len(items) < args.count:

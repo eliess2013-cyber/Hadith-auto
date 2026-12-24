@@ -13,6 +13,21 @@ THEMES = [
     (r"je[ûu]ne|ramadan", ["Le jeûne, ce n'est pas que la faim.", "Tu jeûnes ? Écoute bien ça."]),
     (r"invocation|invoque|[ée]vocation", ["Quelques mots peuvent changer ta journée.", "Tu fais des invocations ? Écoute ça."]),
 ]
+# Règles juridiques ou sujets inadaptés à une vidéo de rappel d'une minute
+TECHNIQUE = re.compile(
+    r"t[ée]t[ée]e|allait|menstru|coït|rapports? (?:intim|sexu|conjug)|sperme|divorc|r[ée]pudi|esclave|concubin|"
+    r"fornic|adult[èe]re|lapid|fouet|amput|\btuer?\b|\btu[ée]s?\b|combat|guerre|butin|djihad|jihad|h[ée]rit|\bdot\b|"
+    r"usure|troqu|chameau|impuret|urin|excr[ée]ment|vendre|vendeur", re.I)
+
+
+def adapte(titre, texte):
+    return not TECHNIQUE.search(titre + " " + texte)
+
+
+def a_un_theme(titre, texte):
+    return any(re.search(m, titre + " " + texte, re.I) for m, _ in THEMES)
+
+
 GENERAL = [
     "Trente secondes, et tu repars avec un hadith.",
     "Tu connaissais ce hadith ?",

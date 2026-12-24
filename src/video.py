@@ -47,6 +47,11 @@ def group_words(timeline):
     return out
 
 
+def _grand_salawat(t):
+    """Le symbole ﷺ est minuscule dans la police normale : on l'agrandit."""
+    return t.replace("ﷺ", "{\\fnNoto Naskh Arabic\\fs150}ﷺ{\\r}")
+
+
 def write_ass(path, chunks, reference, duration):
     header = f"""[Script Info]
 ScriptType: v4.00+
@@ -66,7 +71,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     lines = [f"Dialogue: 1,{_ts(0)},{_ts(duration)},Ref,,0,0,0,,{_esc(reference)}"]
     for s, e, t in chunks:
         # \pos centre les sous-titres un peu sous le milieu de l'écran, hors des boutons TikTok
-        lines.append(f"Dialogue: 0,{_ts(s)},{_ts(e)},Sub,,0,0,0,,{{\\pos({W // 2},{int(H * 0.60)})\\fad(80,80)}}{_esc(t)}")
+        lines.append(f"Dialogue: 0,{_ts(s)},{_ts(e)},Sub,,0,0,0,,{{\\pos({W // 2},{int(H * 0.60)})\\fad(80,80)}}{_grand_salawat(_esc(t))}")
     Path(path).write_text(header + "\n".join(lines) + "\n", encoding="utf-8")
 
 

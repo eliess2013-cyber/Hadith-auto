@@ -18,14 +18,14 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg fonts-dejavu-core fonts-noto-core >/dev/null
           pip install -q -r requirements.txt
-      - name: Fabriquer 1 vidéo d'essai
+      - name: Fabriquer 3 vidéos d'essai
         env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
-        run: python src/build.py --out out --count 1 --base-url essai
+        run: python src/build.py --out out --count 3 --base-url essai
       - name: Déposer dans la release "essai"
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release view essai >/dev/null 2>&1 || gh release create essai --prerelease --latest=false --title "Essai" --notes "Vidéo d'essai, jamais publiée."
-          cp out/*.mp4 essai.mp4
-          gh release upload essai essai.mp4 out/manifest.json --clobber
+          for i in 1 2 3; do cp out/*-$i.mp4 essai-$i.mp4; done
+          gh release upload essai essai-*.mp4 out/manifest.json --clobber
