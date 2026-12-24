@@ -17,7 +17,7 @@ THEMES = [
 TECHNIQUE = re.compile(
     r"t[ée]t[ée]e|allait|menstru|coït|rapports? (?:intim|sexu|conjug)|sperme|divorc|r[ée]pudi|esclave|concubin|"
     r"fornic|adult[èe]re|lapid|fouet|amput|\btuer?\b|\btu[ée]s?\b|combat|guerre|butin|djihad|jihad|h[ée]rit|\bdot\b|"
-    r"usure|troqu|chameau|impuret|urin|excr[ée]ment|vendre|vendeur", re.I)
+    r"r[ée]citation|obligatoire|usure|troqu|chameau|impuret|urin|excr[ée]ment|vendre|vendeur", re.I)
 
 
 def adapte(titre, texte):
@@ -61,10 +61,16 @@ def fin(n):
     return FINS[n % len(FINS)]
 
 
+# Remarques de grammaire ou de méthode : justes, mais sans intérêt pour un rappel
+SAVANT = re.compile(r"[\"«»:;()]|expression|emploi|parole|grammat|langue|permis d|preuve|narrat|compagnon", re.I)
+PRATIQUE = re.compile(r"incit|encourag|m[ée]rite|importance|exhort|recommand|bienfait|vertu|aimer|mise en garde", re.I)
+
+
 def lecon(hints, explication, maxi=170):
     """Un enseignement court de HadeethEnc ; sinon le début de l'explication."""
     ok = [re.sub(r"\s+", " ", x).strip() for x in hints or [] if isinstance(x, str)]
-    ok = [x for x in ok if 30 <= len(x) <= maxi]
+    ok = [x for x in ok if 30 <= len(x) <= maxi and not SAVANT.search(x)]
+    ok = [x for x in ok if PRATIQUE.search(x)] or ok
     if not ok:
         return explication
     x = min(ok, key=lambda s: abs(len(s) - 100))
