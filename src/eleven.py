@@ -31,10 +31,9 @@ def _salawat(text):
 def build_text(h, intro):
     names = " et ".join(NAMES[s][0] for s in h["sources"])
     return (
-        f"{intro} D'après {names}, ... "
-        f"{_salawat(h['text'])} ... "
-        f"{_salawat(h['explanation'])} ... "
-        f"Partage-le, pour que d'autres en profitent."
+        f"{intro} {_salawat(h['text'])} "
+        f"Rapporté par {names}. "
+        f"{_salawat(h['explanation'])} {h['fin']}"
     )
 
 
@@ -79,7 +78,7 @@ def synthesize(h, workdir, intro=""):
         params={"output_format": "mp3_44100_128"},
         headers={"xi-api-key": os.environ["ELEVENLABS_API_KEY"], "Content-Type": "application/json"},
         json={"text": text, "model_id": MODEL_ID, "language_code": "fr",
-              "voice_settings": {"stability": 0.55, "similarity_boost": 0.8, "style": 0.15, "speed": 0.95}},
+              "voice_settings": {"stability": 0.4, "similarity_boost": 0.8, "style": 0.3, "speed": 1.05}},
         timeout=180,
     )
     r.raise_for_status()

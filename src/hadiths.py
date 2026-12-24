@@ -8,9 +8,12 @@ from pathlib import Path
 
 import requests
 
+import textes
+
 API = "https://hadeethenc.com/api/v1"
 LANG = "fr"
 MAX_HADITH_CHARS = 420      # au-delà, la vidéo dépasserait la minute
+IDEAL_HADITH_CHARS = 280     # on préfère les hadiths courts, les longs servent de réserve
 MIN_HADITH_CHARS = 40
 EXPLANATION_CHARS = 240
 
@@ -100,7 +103,7 @@ def pick(count, used_ids, seed=None):
     rng = random.Random(seed)
     cats = _categories()
     rng.shuffle(cats)
-    chosen = []
+    chosen, reserve = [], []
     seen = set(used_ids)
     for cat in cats:
         try:
@@ -122,19 +125,24 @@ def pick(count, used_ids, seed=None):
                 continue
             if not (MIN_HADITH_CHARS <= len(text) <= MAX_HADITH_CHARS):
                 continue
-            chosen.append({
+            item = {
                 "id": hid,
                 "title": _clean(h.get("title")),
                 "text": text,
                 "attribution": _clean(h.get("attribution")),
                 "grade": _clean(h.get("grade")),
                 "sources": srcs,
-                "explanation": short_explanation(h.get("explanation")),
+                "explanation": textes.lecon(h.get("hints"), short_explanation(h.get("explanation"))),
                 "url": f"https://hadeethenc.com/fr/browse/hadith/{hid}",
-            })
+            }
+            if len(text) > IDEAL_HADITH_CHARS:
+                reserve.append(item)
+                break
+            chosen.append(item)
             if len(chosen) == count:
                 return chosen
             break  # un seul hadith par catégorie pour varier les thèmes
+    chosen += reserve[:count - len(chosen)]
     if len(chosen) < count:
         raise RuntimeError(f"Seulement {len(chosen)} hadiths trouvés")
     return chosen

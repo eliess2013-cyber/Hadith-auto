@@ -12,8 +12,8 @@ import edge_tts
 FR_VOICE = "fr-FR-RemyMultilingualNeural"
 FR_FALLBACK = "fr-FR-HenriNeural"
 AR_VOICE = "ar-SA-HamedNeural"
-FR_RATE = "-10%"
-AR_RATE = "-10%"
+FR_RATE = "+6%"
+AR_RATE = "+0%"
 SALAWAT_AR = "صلى الله عليه وسلم"
 NAMES = {"bukhari": ("البخاري", "Al-Bukhârî"), "muslim": ("مسلم", "Muslim")}
 SR = 24000
@@ -36,19 +36,19 @@ def _split_salawat(text):
 
 def build_script(h, intro=""):
     """Liste de segments (langue, texte prononcé, texte affiché) ou ('pause', secondes, '')."""
-    segs = [("fr", intro, intro), ("pause", 0.25, "")] if intro else []
-    segs.append(("fr", "D'après", "D'après"))
+    segs = [("fr", intro, intro), ("pause", 0.2, "")] if intro else []
+    segs += _split_salawat(h["text"])
+    segs.append(("pause", 0.25, ""))
+    segs.append(("fr", "Rapporté par", "Rapporté par"))
     for i, s in enumerate(h["sources"]):
         if i:
             segs.append(("fr", "et", "et"))
         ar, disp = NAMES[s]
         segs.append(("ar", ar, disp))
-    segs.append(("pause", 0.35, ""))
-    segs += _split_salawat(h["text"])
-    segs.append(("pause", 0.9, ""))
+    segs.append(("pause", 0.4, ""))
     segs += _split_salawat(h["explanation"])
-    segs.append(("pause", 0.6, ""))
-    segs.append(("fr", "Partage-le, pour que d'autres en profitent.", "Partage-le, pour que d'autres en profitent."))
+    segs.append(("pause", 0.3, ""))
+    segs.append(("fr", h["fin"], h["fin"]))
     return segs
 
 
@@ -64,8 +64,10 @@ async def _tts(text, voice, rate, out_mp3):
     return words
 
 
-def _to_wav(src, dst):
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(src), "-ac", "1", "-ar", str(SR), str(dst)], check=True)
+def _to_wav(src, dst, end=None):
+    """end : coupe le silence que la voix laisse après le dernier mot (sinon la phrase est hachée)."""
+    cut = ["-t", f"{end:.3f}"] if end else []
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(src), *cut, "-ac", "1", "-ar", str(SR), str(dst)], check=True)
 
 
 def _silence(dst, seconds):
@@ -97,7 +99,7 @@ def synthesize(h, workdir, intro=""):
                 if lang != "fr":
                     raise
                 words = asyncio.run(_tts(text, FR_FALLBACK, rate, mp3))
-            _to_wav(mp3, wav)
+            _to_wav(mp3, wav, words[-1][1] + 0.15 if words else None)
             dur = _duration(wav)
             if lang == "ar" or not words:
                 # Les mots arabes s'affichent sous leur forme française (ou ﷺ)

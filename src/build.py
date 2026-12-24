@@ -12,22 +12,13 @@ from zoneinfo import ZoneInfo
 sys.path.insert(0, str(Path(__file__).parent))
 import hadiths  # noqa: E402
 import eleven  # noqa: E402
+import textes  # noqa: E402
 import video  # noqa: E402
 import voice  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 PARIS = ZoneInfo("Europe/Paris")
 SLOTS = ["07:00", "12:00", "20:00"]
-INTROS = [
-    "Un rappel pour ta journée.",
-    "Écoute bien ce hadith.",
-    "Voici une parole du Prophète à méditer.",
-    "Prends trente secondes pour ce rappel.",
-    "Un hadith qui fait du bien au cœur.",
-    "Arrête-toi un instant, et écoute.",
-    "Une perle de la Sunna pour aujourd'hui.",
-    "Ce hadith, beaucoup ne le connaissent pas.",
-]
 HASHTAGS = "#hadith #islam #sunnah #rappel #prophete #muslim #islamfrance"
 NAMES = {"bukhari": "Al-Bukhârî", "muslim": "Muslim"}
 
@@ -69,13 +60,15 @@ def main():
     history = json.loads(hist_path.read_text()) if hist_path.exists() else []
 
     candidates = hadiths.pick(args.count * 3, used, seed=today.toordinal())
-    items = []
+    items, accroches = [], []
     for h in candidates:
         if len(items) == args.count:
             break
         i = len(items)
         work = out / f"work{h['id']}"
-        intro = INTROS[(today.toordinal() * 3 + i) % len(INTROS)]
+        n = today.toordinal() * 3 + i
+        intro = textes.accroche(h, n, accroches)
+        h["fin"] = textes.fin(n)
         try:
             if eleven.available():
                 try:
@@ -107,6 +100,7 @@ def main():
             "background": bg.name,
         })
         used.append(h["id"])
+        accroches.append(intro)
         print(f"OK {name} ({total:.1f}s) – {h['title']}", flush=True)
 
     if len(items) < args.count:
