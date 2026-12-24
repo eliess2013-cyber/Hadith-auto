@@ -75,19 +75,6 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     Path(path).write_text(header + "\n".join(lines) + "\n", encoding="utf-8")
 
 
-def pick_background(bg_dir, history=(), seed=None):
-    """Choisit le fond le moins récemment utilisé (jamais deux fois de suite)."""
-    clips = sorted(Path(bg_dir).glob("*.mp4"))
-    if not clips:
-        raise RuntimeError("Aucun fond vidéo dans backgrounds/")
-    rng = random.Random(seed)
-    def last_use(c):
-        names = list(history)
-        return max((i for i, n in enumerate(names) if n == c.name), default=-1)
-    rng.shuffle(clips)
-    return min(clips, key=last_use)
-
-
 def render(voice_wav, timeline, duration, reference, background, out_path, workdir):
     workdir = Path(workdir)
     ass = workdir / "subs.ass"

@@ -139,7 +139,7 @@ def pick(count, used_ids, seed=None):
                 "attribution": _clean(h.get("attribution")),
                 "grade": _clean(h.get("grade")),
                 "sources": srcs,
-                "explanation": textes.lecon(h.get("hints"), short_explanation(h.get("explanation"))),
+                "explanation": textes.lecon(h.get("hints"), short_explanation(h.get("explanation")), texte=text),
                 "url": f"https://hadeethenc.com/fr/browse/hadith/{hid}",
             }
             if len(text) > IDEAL_HADITH_CHARS or not textes.a_un_theme(title, text):

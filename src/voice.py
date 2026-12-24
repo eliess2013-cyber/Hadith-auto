@@ -45,7 +45,8 @@ def build_script(h, intro=""):
             segs.append(("fr", "et", "et"))
         ar, disp = NAMES[s]
         segs.append(("ar", ar, disp))
-    segs.append(("pause", 0.4, ""))
+    if h["explanation"]:
+        segs.append(("pause", 0.4, ""))
     segs += _split_salawat(h["explanation"])
     segs.append(("pause", 0.3, ""))
     segs.append(("fr", h["fin"], h["fin"]))

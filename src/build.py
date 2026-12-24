@@ -12,6 +12,7 @@ from zoneinfo import ZoneInfo
 sys.path.insert(0, str(Path(__file__).parent))
 import hadiths  # noqa: E402
 import eleven  # noqa: E402
+import fonds  # noqa: E402
 import textes  # noqa: E402
 import video  # noqa: E402
 import voice  # noqa: E402
@@ -82,8 +83,8 @@ def main():
             print(f"Ignoré (voix) {h['id']}: {e}", flush=True)
             used.append(h["id"])
             continue
-        bg = video.pick_background(ROOT / "backgrounds", history, seed=today.toordinal() * 10 + i)
-        history.append(bg.name)
+        bg_name, bg = fonds.choisir(ROOT / "backgrounds", history, work)
+        history.append(bg_name)
         name = f"hadith-{today.isoformat()}-{i + 1}.mp4"
         total = video.render(wav, timeline, dur, reference_line(h["sources"]), bg, out / name, work)
         hh, mm = map(int, SLOTS[i % len(SLOTS)].split(":"))
@@ -97,11 +98,11 @@ def main():
             "hadith_id": h["id"],
             "source_url": h["url"],
             "duration": round(total, 1),
-            "background": bg.name,
+            "background": bg_name,
         })
         used.append(h["id"])
         accroches.append(intro)
-        print(f"TEXTE | {intro} | {h['text']} | {h['explanation']} | {h['fin']}", flush=True)
+        print(f"TEXTE | {intro} | {h['text']} | {h['explanation']} | {h['fin']} | {bg_name}", flush=True)
         print(f"OK {name} ({total:.1f}s) – {h['title']}", flush=True)
 
     if len(items) < args.count:
@@ -109,7 +110,7 @@ def main():
     manifest = {"date": today.isoformat(), "items": items}
     (out / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
     hadiths.save_used(used_path, used)
-    hist_path.write_text(json.dumps(history[-60:], indent=0))
+    hist_path.write_text(json.dumps(history[-200:], indent=0))
 
 
 if __name__ == "__main__":
