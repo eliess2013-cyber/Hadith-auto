@@ -10,7 +10,7 @@ THEMES = [
     (r"aum[ôo]ne|donne[rz]?\b|d[ée]pense", ["Tu crois que tu as peu à donner ? Écoute.", "Avant de compter ton argent, écoute ça."]),
     (r"pardon|repent|p[ée]ch[ée]", ["Tu penses avoir trop d'erreurs ? Écoute.", "Si tu veux repartir à zéro, écoute ça."]),
     (r"voisin|fr[èe]re|musulman", ["Comment tu traites les autres ? Écoute ça.", "Pense à quelqu'un, et écoute ce hadith."]),
-    (r"je[ûu]ne|ramadan", ["Le jeûne, ce n'est pas que la faim.", "Tu jeûnes ? Écoute bien ça."]),
+    (r"je[û]n|ramadan", ["Le jeûne, ce n'est pas que la faim.", "Tu jeûnes ? Écoute bien ça."]),
     (r"invocation|invoque|[ée]vocation", ["Quelques mots peuvent changer ta journée.", "Tu fais des invocations ? Écoute ça."]),
 ]
 # Règles juridiques ou sujets inadaptés à une vidéo de rappel d'une minute
