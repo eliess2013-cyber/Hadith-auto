@@ -10,8 +10,8 @@ for slug in Path("outils/candidats.txt").read_text().split():
         page = s.get(f"https://mixkit.co/free-stock-video/{slug}/", timeout=30)
         t = re.sub(r"<[^>]+>", " ", page.text)
         r["code"] = page.status_code
-        r["libre"] = bool(re.search(r"under the\s+Mixkit Stock Video Free License", t))
-        r["restreint"] = bool(re.search(r"personal use only|under the\s+Mixkit Restricted", t, re.I))
+        r["libre"] = '"copyrightNotice":"Free"' in page.text and "license/#videoFree" in page.text
+        r["restreint"] = '"copyrightNotice":"Mixkit Restricted License"' in page.text
         if not r["libre"]:
             m = re.search(r".{60}licen[sc]e.{60}", re.sub(r"\s+", " ", t), re.I); r["extrait"] = m and m.group(0)
         for q in (1080, 720):
@@ -28,6 +28,3 @@ for slug in Path("outils/candidats.txt").read_text().split():
     res.append(r); time.sleep(.5)
 (o/"fonds.json").write_text(json.dumps(res, indent=0))
 subprocess.run(["ffmpeg","-nostdin","-y","-loglevel","error","-i",f"{o}/t%03d.jpg","-vf","tile=12x8",f"{o}/planche.jpg"])
-for r in res[:8]: print("DBG", json.dumps(r)[:400])
-t = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", s.get("https://mixkit.co/free-stock-video/waterfall-in-forest-2213/", timeout=30).text))
-print("DBG", len(t), [t[max(0,m.start()-120):m.end()+80] for m in re.finditer("Licen", t)][:5])
