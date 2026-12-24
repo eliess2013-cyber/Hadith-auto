@@ -1,4 +1,4 @@
-"""Voix ElevenLabs « Mohammed » (narration fluide, noms et ﷺ prononcés en arabe).
+"""Voix ElevenLabs « Florian » (narration fluide, noms et ﷺ prononcés en arabe).
 
 Utilisée automatiquement quand le secret GitHub ELEVENLABS_API_KEY existe.
 Renvoie (voice.wav, timeline de mots, durée) comme voice.synthesize.
@@ -11,7 +11,7 @@ from pathlib import Path
 
 import requests
 
-VOICE_ID = os.environ.get("ELEVENLABS_VOICE_ID", "TL2AdQgi37ZHBi9kafrE")  # Mohammed – Deep Arabic Narrator
+VOICE_ID = os.environ.get("ELEVENLABS_VOICE_ID", "FL0d5832ACnJkBaedeKX")  # Florian – grave, chaleureuse, rassurante
 MODEL_ID = os.environ.get("ELEVENLABS_MODEL_ID", "eleven_multilingual_v2")
 SALAWAT_AR = "صلى الله عليه وسلم"
 NAMES = {"bukhari": ("البخاري", "Al-Bukhârî"), "muslim": ("مسلم", "Muslim")}
