@@ -5,6 +5,8 @@ import re
 # Modèle : la vidéo du 25/12/2026 sur les insultes, la plus vue sur TikTok parmi les 10 dernières
 # (708 vues) : une situation que tout le monde vit, et une phrase qui parle directement à « toi ».
 RELATIONS = [
+    (r"hypocri", ["Tu tiens toujours tes promesses ? Écoute.", "On t'a déjà menti ? Écoute ça."],
+     "Laquelle est la plus dure à éviter ?"),
     (r"insult|injuri|outrag|grossi[èe]r", ["On t'a insulté ? Écoute avant de répondre.", "Quelqu'un te cherche ? Écoute ça d'abord."],
      "Et toi, tu réponds, ou tu laisses passer ?"),
     (r"rancun|r[ée]concili|jalou|envieu|se d[ée]tourn|ha[ïi]ss|haine|[ée]viter son fr", ["Tu es fâché avec quelqu'un ? Écoute ça.", "Tu ne parles plus à quelqu'un ? Écoute."],
@@ -13,6 +15,8 @@ RELATIONS = [
      "Et toi, tu arrives à garder le silence ?"),
     (r"col[èe]re", ["La colère monte ? Écoute ça.", "Avant de t'énerver, écoute ce hadith."],
      "Qu'est-ce qui t'aide à te calmer ?"),
+    (r"douceur|\bdoux|sour(?:ire|iant)|bont[ée]|mis[ée]ricord|bienveill|pudeur|comportement|caract[èe]re", ["Tu veux être quelqu'un de meilleur ? Écoute.", "Un petit geste peut tout changer. Écoute."],
+     "Quel petit geste tu vas faire aujourd'hui ?"),
     (r"orgueil|m[ée]pris|moqu|rabaiss|arrogan", ["On t'a déjà regardé de haut ? Écoute ça.", "Avant de juger quelqu'un, écoute."],
      "Tu as déjà été jugé trop vite ?"),
     (r"[ée]loge|compliment|flatt|vanter", ["On te fait des compliments ? Écoute ça.", "Tu aimes qu'on te complimente ? Écoute."],
@@ -21,25 +25,23 @@ RELATIONS = [
      "Et toi, tu tiens toujours tes promesses ?"),
     (r"parents?\b|m[èe]re\b", ["Pense à tes parents, et écoute ça.", "Tes parents comptent pour toi ? Écoute."],
      "Une pensée pour tes parents en commentaire ?"),
-    (r"douceur|\bdoux|sour(?:ire|iant)|bont[ée]|mis[ée]ricord|bienveill|pudeur|comportement|caract[èe]re", ["Tu veux être quelqu'un de meilleur ? Écoute.", "Un petit geste peut tout changer. Écoute."],
-     "Quel petit geste tu vas faire aujourd'hui ?"),
     (r"voisin|\bfr[èe]res?\b|\bamis?\b|compagnie|entraid|\bsalu(?:er|e|t)\b", ["Comment tu traites les autres ? Écoute ça.", "Pense à quelqu'un, et écoute ce hadith."],
      "À qui ce hadith te fait penser ?"),
 ]
 THEMES = RELATIONS + [
+    (r"aum[ôo]ne|d[ée]pense", ["Tu crois que tu as peu à donner ? Écoute.", "Avant de compter ton argent, écoute ça."],
+     "Qu'est-ce que tu peux donner aujourd'hui ?"),
     (r"pardon|repent|p[ée]ch[ée]", ["Si tu veux repartir à zéro, écoute ça.", "Tu penses avoir fait trop d'erreurs ? Écoute."],
      "Et toi, qu'est-ce que tu veux changer ?"),
     (r"patien|[ée]preuve|malad", ["Tu traverses un moment difficile ? Écoute.", "Si c'est dur en ce moment, écoute ça."],
      "Qu'est-ce qui t'aide à tenir ?"),
     (r"sinc[èée]r|intention", ["Pourquoi tu fais ce que tu fais ?", "Tout commence par ton intention."],
      "Et toi, pour qui tu le fais ?"),
-    (r"aum[ôo]ne|d[ée]pense", ["Tu crois que tu as peu à donner ? Écoute.", "Avant de compter ton argent, écoute ça."],
-     "Qu'est-ce que tu peux donner aujourd'hui ?"),
     (r"je[û]n|ramadan", ["Tu te prépares pour le Ramadan ? Écoute.", "Tu jeûnes ? Écoute bien ça."],
      "Et toi, tu te prépares comment ?"),
     (r"pri[èe]res?\b|\bprier", ["Et ta prière, tu en es où ?", "Avant ta prochaine prière, écoute ça."],
      "Quelle prière est la plus dure pour toi ?"),
-    (r"invocation|invoque|[ée]vocation", ["Quelques mots peuvent changer ta journée.", "Tu fais des invocations ? Écoute ça."],
+    (r"invocation|invoque|[ée]vocation|gloire et puret", ["Quelques mots peuvent changer ta journée.", "Tu fais des invocations ? Écoute ça."],
      "Quelle invocation tu dis le plus souvent ?"),
 ]
 # Règles juridiques ou sujets inadaptés à une vidéo de rappel d'une minute
@@ -50,7 +52,9 @@ TECHNIQUE = re.compile(
 
 
 def adapte(titre, texte):
-    return not TECHNIQUE.search(titre + " " + texte)
+    if re.match(r"D'après \(", texte):  # nom du rapporteur manquant dans la source
+        return False
+    return not TECHNIQUE.search(titre + " " + texte) and not re.search(r"meurtr|p[ée]ch[ée]s majeurs|\bEnfer\b", titre + texte)
 
 
 def a_un_theme(titre, texte):
@@ -59,7 +63,7 @@ def a_un_theme(titre, texte):
 
 def _theme(titre):
     """Titre sans les formules entre parenthèses : « la paix et le salut » ne parle pas de saluer."""
-    return re.sub(r"\([^)]*\)", " ", titre)
+    return re.sub(r"\([^)]*\)|(?:Tout|Très)-Mis[ée]ricordieux", " ", titre)
 
 
 def relation(titre):
@@ -141,7 +145,7 @@ HORS_SUJET = re.compile(TECHNIQUE.pattern + r"|d[ée]sob[ée]issan|divergen|sava
 # Durée : TikTok ne rémunère que les vidéos de plus d'une minute. La voix dit environ 16 caractères par seconde.
 MINI_CARACTERES = 1000
 MAXI_CARACTERES = 1300
-MAXI_EXPLICATION = 620
+MAXI_EXPLICATION = 700
 MINI_EXPLICATION = 180
 
 
@@ -156,14 +160,27 @@ def _propre(t):
     return re.sub(r"\s+", " ", t).strip()
 
 
+def _equilibre(t):
+    """Vrai si tous les guillemets et parenthèses ouverts sont refermés."""
+    return t.count("«") == t.count("»") and t.count("(") == t.count(")") and t.count('"') % 2 == 0
+
+
 def explication(brute, maxi=MAXI_EXPLICATION):
-    """Premières phrases de l'explication de HadeethEnc, entières, dans l'ordre et sans rien reformuler."""
-    out = ""
+    """Premières phrases de l'explication de HadeethEnc, entières, dans l'ordre et sans rien reformuler.
+
+    Vide si la coupure laisserait une liste ou une citation inachevée.
+    """
+    out, bon, complete = "", "", True
     for ph in re.split(r"(?<=[.!?])\s+", _propre(brute)):
         if HORS_SUJET.search(ph) or ERUDIT.search(ph) or len(out) + len(ph) + 1 > maxi:
+            complete = False
             break
         out = (out + " " + ph).strip()
-    return out
+        if _equilibre(out) and out[-1] != ":":
+            bon = out
+    if (not complete or bon != out) and re.search(r"premi[èe]r|suivante?s?\b|\b(?:deux|trois|quatre|cinq|sept) (?:chose|bribe|droit|trait|cat[ée]gorie|parole)", bon):
+        return ""
+    return bon
 
 
 def lecons(hints, texte, maxi=3):
