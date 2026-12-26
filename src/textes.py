@@ -5,7 +5,9 @@ import re
 # Modèle : la vidéo du 25/12/2026 sur les insultes, la plus vue sur TikTok parmi les 10 dernières
 # (708 vues) : une situation que tout le monde vit, et une phrase qui parle directement à « toi ».
 RELATIONS = [
-    (r"hypocri", ["Tu tiens toujours tes promesses ? Écoute.", "On t'a déjà menti ? Écoute ça."],
+    (r"querell|disput|pol[ée]mi", ["Tu veux toujours avoir raison ? Écoute.", "Avant ta prochaine dispute, écoute ça."],
+     "Tu arrives à lâcher l'affaire, toi ?"),
+    (r"hypocri.*(?:ment|promet)|(?:ment|promet).*hypocri", ["Tu tiens toujours tes promesses ? Écoute.", "On t'a déjà menti ? Écoute ça."],
      "Laquelle est la plus dure à éviter ?"),
     (r"insult|injuri|outrag|grossi[èe]r", ["On t'a insulté ? Écoute avant de répondre.", "Quelqu'un te cherche ? Écoute ça d'abord."],
      "Et toi, tu réponds, ou tu laisses passer ?"),
@@ -15,7 +17,8 @@ RELATIONS = [
      "Et toi, tu arrives à garder le silence ?"),
     (r"col[èe]re", ["La colère monte ? Écoute ça.", "Avant de t'énerver, écoute ce hadith."],
      "Qu'est-ce qui t'aide à te calmer ?"),
-    (r"douceur|\bdoux|sour(?:ire|iant)|bont[ée]|mis[ée]ricord|bienveill|pudeur|comportement|caract[èe]re", ["Tu veux être quelqu'un de meilleur ? Écoute.", "Un petit geste peut tout changer. Écoute."],
+    (r"douceur|\bdoux|sour(?:ire|iant)|bont[ée]|mis[ée]ricord|bienveill|pudeur|comportement|caract[èe]re", ["Tu veux être quelqu'un de meilleur ? Écoute.", "Un petit geste peut tout changer. Écoute.",
+     "Ton comportement parle pour toi. Écoute."],
      "Quel petit geste tu vas faire aujourd'hui ?"),
     (r"orgueil|m[ée]pris|moqu|rabaiss|arrogan", ["On t'a déjà regardé de haut ? Écoute ça.", "Avant de juger quelqu'un, écoute."],
      "Tu as déjà été jugé trop vite ?"),
@@ -54,7 +57,7 @@ TECHNIQUE = re.compile(
 def adapte(titre, texte):
     if re.match(r"D'après \(", texte):  # nom du rapporteur manquant dans la source
         return False
-    return not TECHNIQUE.search(titre + " " + texte) and not re.search(r"meurtr|p[ée]ch[ée]s majeurs|\bEnfer\b", titre + texte)
+    return not TECHNIQUE.search(titre + " " + texte) and not re.search(r"meurtr|p[ée]ch[ée]s majeurs|\bEnfer\b|auront le Feu", titre + texte)
 
 
 def a_un_theme(titre, texte):
@@ -100,8 +103,8 @@ ABONNE = [
 
 def accroche(h, n, deja=()):
     """Accroche liée au thème du hadith, jamais deux fois la même le même jour."""
-    choix = [p for motif, ps, _ in THEMES if re.search(motif, _theme(h["title"]), re.I) for p in ps]
-    for liste in (choix[:2], GENERAL):
+    choix = next((ps for motif, ps, _ in THEMES if re.search(motif, _theme(h["title"]), re.I)), [])
+    for liste in (choix, GENERAL):
         k = len(liste)
         for j in range(k):
             p = liste[(n + j) % k]
