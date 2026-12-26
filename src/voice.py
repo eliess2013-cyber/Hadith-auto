@@ -12,13 +12,15 @@ import edge_tts
 FR_VOICE = "fr-FR-RemyMultilingualNeural"
 FR_FALLBACK = "fr-FR-HenriNeural"
 AR_VOICE = "ar-SA-HamedNeural"
-FR_RATE = "+6%"
+FR_RATE = "+2%"
 AR_RATE = "+0%"
 SALAWAT_AR = "صلى الله عليه وسلم"
 NAMES = {"bukhari": ("البخاري", "Al-Bukhârî"), "muslim": ("مسلم", "Muslim")}
 SR = 24000
 
-_SALAWAT = re.compile(r"\s*\(?\s*ﷺ\s*\)?|\s*\((?:sur lui )?(?:la )?(?:paix|prière|salut)[^)]*\)", re.I)
+_SALAWAT = re.compile(
+    r"\s*\(?\s*ﷺ\s*\)?|\s*\((?:sur lui )?(?:la )?(?:paix|prière|salut)[^)]*\)"
+    r"|\s*\(qu['’]All[aâ]h (?:le couvre d['’]éloges|prie sur lui|le bénisse)[^)]*\)", re.I)
 
 
 def _split_salawat(text):
@@ -34,22 +36,24 @@ def _split_salawat(text):
     return segs
 
 
-def build_script(h, intro=""):
-    """Liste de segments (langue, texte prononcé, texte affiché) ou ('pause', secondes, '')."""
-    segs = [("fr", intro, intro), ("pause", 0.2, "")] if intro else []
-    segs += _split_salawat(h["text"])
-    segs.append(("pause", 0.25, ""))
-    segs.append(("fr", "Rapporté par", "Rapporté par"))
-    for i, s in enumerate(h["sources"]):
-        if i:
-            segs.append(("fr", "et", "et"))
-        ar, disp = NAMES[s]
-        segs.append(("ar", ar, disp))
-    if h["explanation"]:
-        segs.append(("pause", 0.4, ""))
-    segs += _split_salawat(h["explanation"])
-    segs.append(("pause", 0.3, ""))
-    segs.append(("fr", h["fin"], h["fin"]))
+PAUSES = {"hadith": 0.25, "source": 0.3, "explication": 0.5, "retenir": 0.5, "relecture": 0.5, "fin": 0.4}
+
+
+def build_script(h, parties):
+    """Segments (langue, texte prononcé, texte affiché), ('pause', secondes, '') ou ('partie', nom, '')."""
+    segs = []
+    for nom, texte in parties:
+        if nom in PAUSES:
+            segs.append(("pause", PAUSES[nom], ""))
+        segs.append(("partie", nom, ""))
+        if nom == "source":
+            segs.append(("fr", "Rapporté par", "Rapporté par"))
+            for i, s in enumerate(h["sources"]):
+                if i:
+                    segs.append(("fr", "et", "et"))
+                segs.append(("ar", *NAMES[s]))
+        else:
+            segs += _split_salawat(texte)
     return segs
 
 
@@ -82,11 +86,15 @@ def _duration(path):
     return float(out.strip())
 
 
-def synthesize(h, workdir, intro=""):
+def synthesize(h, workdir, parties):
+    """Renvoie (wav, mots, durée, {partie: début en secondes})."""
     workdir = Path(workdir)
     workdir.mkdir(parents=True, exist_ok=True)
-    pieces, timeline, t = [], [], 0.0
-    for i, (lang, text, disp) in enumerate(build_script(h, intro)):
+    pieces, timeline, t, debuts = [], [], 0.0, {}
+    for i, (lang, text, disp) in enumerate(build_script(h, parties)):
+        if lang == "partie":
+            debuts[text] = t
+            continue
         wav = workdir / f"seg{i:02d}.wav"
         if lang == "pause":
             _silence(wav, text)
@@ -115,4 +123,4 @@ def synthesize(h, workdir, intro=""):
     voice_wav = workdir / "voice.wav"
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst),
                     "-c", "copy", str(voice_wav)], check=True)
-    return voice_wav, timeline, t
+    return voice_wav, timeline, t, debuts

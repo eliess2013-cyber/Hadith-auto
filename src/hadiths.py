@@ -12,10 +12,14 @@ import textes
 
 API = "https://hadeethenc.com/api/v1"
 LANG = "fr"
-MAX_HADITH_CHARS = 420      # au-delà, la vidéo dépasserait la minute
-IDEAL_HADITH_CHARS = 280     # on préfère les hadiths courts, les longs servent de réserve
+MAX_HADITH_CHARS = 420
+IDEAL_HADITH_CHARS = 330     # on préfère les hadiths courts, les longs servent de réserve
 MIN_HADITH_CHARS = 40
-EXPLANATION_CHARS = 240
+# Rubriques de HadeethEnc sur nos rapports avec les autres (caractères louables et blâmables, parole,
+# salut, parents, liens de parenté, disputes, visites, malades, voisinage) : 2 vidéos sur 3.
+RELATIONS = [282, 283, 287, 286, 273, 274, 288, 289, 295, 297, 112, 150, 341]
+# Rubriques du cœur (repentir, œuvres du cœur, épreuves, rappel, aumône, mérites de la prière et du jeûne)
+COEUR = [321, 322, 314, 315, 280, 277, 278, 307, 300, 317, 318, 319, 511, 457, 513, 338]
 
 session = requests.Session()
 session.headers["User-Agent"] = "hadith-auto/1.0 (+github.com/eliess2013-cyber/hadith-auto)"
@@ -58,21 +62,6 @@ def _clean(text):
     return text
 
 
-def short_explanation(expl):
-    """Garde les premières phrases de l'explication, sans dépasser EXPLANATION_CHARS."""
-    expl = _clean(expl)
-    sentences = re.split(r"(?<=[.!?])\s+", expl)
-    out = ""
-    for s in sentences:
-        if len(out) + len(s) + 1 > EXPLANATION_CHARS:
-            break
-        out = (out + " " + s).strip()
-    if not out:
-        cut = expl[:EXPLANATION_CHARS]
-        out = cut[: cut.rfind(" ")] + "…"
-    return out
-
-
 def _categories():
     roots = _get("categories/roots/", language=LANG)
     cats = [int(c["id"]) for c in roots]
@@ -99,60 +88,86 @@ def _list_ids(category_id):
     return ids
 
 
+def _lire(hid):
+    """Un hadith prêt à l'emploi, ou None s'il ne convient pas."""
+    try:
+        h = _get("hadeeths/one/", language=LANG, id=hid)
+    except Exception:
+        return None
+    text, title = _clean(h.get("hadeeth")), _clean(h.get("title"))
+    srcs = sources_of(h.get("attribution"))
+    if not srcs or not _is_authentic(h.get("grade")) or not title:
+        return None
+    if not (MIN_HADITH_CHARS <= len(text) <= MAX_HADITH_CHARS) or not textes.adapte(title, text):
+        return None
+    item = {
+        "id": hid, "title": title, "text": text,
+        "attribution": _clean(h.get("attribution")), "grade": _clean(h.get("grade")), "sources": srcs,
+        "explication": textes.explication(h.get("explanation")),
+        "lecons": textes.lecons(h.get("hints"), text),
+        "url": f"https://hadeethenc.com/fr/browse/hadith/{hid}",
+    }
+    # assez de matière pour dépasser la minute, sinon on passe
+    if not item["explication"] or textes.longueur(textes.plan(item, "x" * 40, "x" * 80)) < textes.MINI_CARACTERES:
+        return None
+    return item
+
+
+def _parcourir(cats, rng, seen, essais=12):
+    """Un hadith par rubrique et par passage, pour varier les thèmes."""
+    restants = {}
+    while cats:
+        for cat in list(cats):
+            if cat not in restants:
+                try:
+                    restants[cat] = _list_ids(cat)
+                except Exception:
+                    restants[cat] = []
+                rng.shuffle(restants[cat])
+            for _ in range(essais):
+                while restants[cat] and restants[cat][-1] in seen:
+                    restants[cat].pop()
+                if not restants[cat]:
+                    cats.remove(cat)
+                    break
+                hid = restants[cat].pop()
+                seen.add(hid)
+                item = _lire(hid)
+                if item:
+                    yield item
+                    break
+
+
 def pick(count, used_ids, seed=None):
     rng = random.Random(seed)
-    cats = _categories()
-    rng.shuffle(cats)
-    chosen, reserve = [], []
     seen = set(used_ids)
-    for cat in cats:
-        try:
-            ids = _list_ids(cat)
-        except Exception:
-            continue
-        rng.shuffle(ids)
-        essais = 0
-        for hid in ids:
-            if hid in seen:
-                continue
-            if essais >= 10:
+    relations, coeur = RELATIONS[:], COEUR[:]
+    rng.shuffle(relations)
+    rng.shuffle(coeur)
+    autres = [c for c in _categories() if c not in RELATIONS + COEUR]
+    rng.shuffle(autres)
+    flux = {"r": _parcourir(relations, rng, seen), "c": _parcourir(coeur, rng, seen), "a": _parcourir(autres, rng, seen)}
+    chosen, reserve = [], []
+    # 7 h et 20 h : nos rapports avec les autres ; 12 h : le cœur. Les autres rubriques servent de secours.
+    for i in range(count):
+        for source in ("rca", "cra", "rca")[i % 3]:
+            for _ in range(8):
+                item = next(flux[source], None)
+                if item is None:
+                    break
+                if len(item["text"]) > IDEAL_HADITH_CHARS or not textes.a_un_theme(item["title"], item["text"]):
+                    reserve.append(item)  # correct, mais on cherche d'abord court et parlant
+                    continue
+                chosen.append(item)
                 break
-            essais += 1
-            seen.add(hid)
-            try:
-                h = _get("hadeeths/one/", language=LANG, id=hid)
-            except Exception:
-                continue
-            text = _clean(h.get("hadeeth"))
-            srcs = sources_of(h.get("attribution"))
-            if not srcs or not _is_authentic(h.get("grade")):
-                continue
-            if not (MIN_HADITH_CHARS <= len(text) <= MAX_HADITH_CHARS):
-                continue
-            title = _clean(h.get("title"))
-            if not textes.adapte(title, text):
-                continue
-            item = {
-                "id": hid,
-                "title": _clean(h.get("title")),
-                "text": text,
-                "attribution": _clean(h.get("attribution")),
-                "grade": _clean(h.get("grade")),
-                "sources": srcs,
-                "explanation": textes.lecon(h.get("hints"), short_explanation(h.get("explanation")), texte=text),
-                "url": f"https://hadeethenc.com/fr/browse/hadith/{hid}",
-            }
-            if len(text) > IDEAL_HADITH_CHARS or not textes.a_un_theme(title, text):
-                reserve.append(item)  # correct, mais on cherche d'abord court et parlant
-                continue
-            chosen.append(item)
-            if len(chosen) == count:
-                return chosen
-            break  # un seul hadith par catégorie pour varier les thèmes
-    reserve.sort(key=lambda x: len(x["text"]) > IDEAL_HADITH_CHARS)
-    chosen += reserve[:count - len(chosen)]
-    if len(chosen) < count:
-        raise RuntimeError(f"Seulement {len(chosen)} hadiths trouvés")
+            if len(chosen) > i:
+                break
+        if len(chosen) <= i:
+            if not reserve:
+                break
+            chosen.append(reserve.pop(0))
+    if not chosen:
+        raise RuntimeError("Aucun hadith trouvé")
     return chosen
 
 

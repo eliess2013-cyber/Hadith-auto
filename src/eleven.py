@@ -15,7 +15,9 @@ VOICE_ID = os.environ.get("ELEVENLABS_VOICE_ID", "FL0d5832ACnJkBaedeKX")  # Flor
 MODEL_ID = os.environ.get("ELEVENLABS_MODEL_ID", "eleven_multilingual_v2")
 SALAWAT_AR = "صلى الله عليه وسلم"
 NAMES = {"bukhari": ("البخاري", "Al-Bukhârî"), "muslim": ("مسلم", "Muslim")}
-_SALAWAT = re.compile(r"\s*\(?\s*ﷺ\s*\)?|\s*\((?:sur lui )?(?:la )?(?:paix|prière|salut)[^)]*\)", re.I)
+_SALAWAT = re.compile(
+    r"\s*\(?\s*ﷺ\s*\)?|\s*\((?:sur lui )?(?:la )?(?:paix|prière|salut)[^)]*\)"
+    r"|\s*\(qu['’]All[aâ]h (?:le couvre d['’]éloges|prie sur lui|le bénisse)[^)]*\)", re.I)
 # Mots arabes affichés en sous-titre sous leur forme française
 DISPLAY = {"البخاري": "Al-Bukhârî", "مسلم": "Muslim", SALAWAT_AR: "ﷺ"}
 
@@ -28,13 +30,15 @@ def _salawat(text):
     return _SALAWAT.sub(f", {SALAWAT_AR},", text)
 
 
-def build_text(h, intro):
-    names = " et ".join(NAMES[s][0] for s in h["sources"])
-    return (
-        f"{intro} {_salawat(h['text'])} "
-        f"Rapporté par {names}. "
-        f"{_salawat(h['explanation'])} {h['fin']}"
-    )
+def build_text(h, parties):
+    """Renvoie le texte à lire et la position de chaque partie dans ce texte."""
+    out, positions = "", {}
+    for nom, texte in parties:
+        if nom == "source":
+            texte = "Rapporté par " + " et ".join(NAMES[s][0] for s in h["sources"]) + "."
+        positions[nom] = len(out)
+        out += _salawat(texte).strip() + "\n\n"
+    return out.strip(), positions
 
 
 def _words_from_alignment(text, al):
@@ -69,10 +73,10 @@ def _words_from_alignment(text, al):
     return out
 
 
-def synthesize(h, workdir, intro=""):
+def synthesize(h, workdir, parties):
     workdir = Path(workdir)
     workdir.mkdir(parents=True, exist_ok=True)
-    text = build_text(h, intro)
+    text, positions = build_text(h, parties)
     r = requests.post(
         f"https://api.elevenlabs.io/v1/text-to-speech/{VOICE_ID}/with-timestamps",
         params={"output_format": "mp3_44100_128"},
@@ -90,4 +94,6 @@ def synthesize(h, workdir, intro=""):
     dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(wav)],
                                capture_output=True, text=True, check=True).stdout.strip())
     al = data.get("normalized_alignment") or data.get("alignment")
-    return wav, _words_from_alignment(text, al), dur
+    brut = (data.get("alignment") or {}).get("character_start_times_seconds") or []
+    debuts = {n: brut[i] if i < len(brut) else dur * i / len(text) for n, i in positions.items()}
+    return wav, _words_from_alignment(text, al), dur, debuts

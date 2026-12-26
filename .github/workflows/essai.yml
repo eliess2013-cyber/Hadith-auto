@@ -2,7 +2,7 @@
 name: Essai (sans publication)
 on:
   push:
-    branches: [voix-et-textes]
+    branches: [voix-et-textes, videos-longues]
 permissions:
   contents: write
 jobs:

@@ -20,7 +20,9 @@ import voice  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 PARIS = ZoneInfo("Europe/Paris")
 SLOTS = ["07:00", "12:00", "20:00"]
-HASHTAGS = "#hadith #islam #sunnah #rappel #prophete #muslim #islamfrance"
+HASHTAGS = "#hadith #islam #rappel #sunnah #islamfrance"
+DUREE_MINI = 62  # secondes : TikTok ne rémunère que les vidéos de plus d'une minute
+FONDS_PAR_VIDEO = 3
 NAMES = {"bukhari": "Al-Bukhârî", "muslim": "Muslim"}
 
 
@@ -30,18 +32,30 @@ def reference_line(sources):
 
 def caption(h):
     return (
-        f"{h['title']} 🤍\n\n"
+        f"{h['accroche']}\n\n"
+        f"« {h['title'].strip(' «»')} » 🤍\n\n"
         f"📖 {reference_line(h['sources'])}\n"
         f"Source : HadeethEnc.com\n\n"
+        f"💬 {h['question']}\n"
+        f"➕ Abonne-toi : un nouveau hadith t'attend chaque jour.\n\n"
         f"{HASHTAGS}"
     )
 
 
 def yt_title(h):
-    t = h["title"]
-    if len(t) > 80:
-        t = t[:77].rsplit(" ", 1)[0] + "…"
-    return f"{t} #shorts"
+    t = h["title"].strip(" «»")
+    if len(t) > 80:  # titre trop long : l'accroche d'abord, puis le début du hadith
+        t = f"{h['accroche']} « {t[:88 - len(h['accroche'])].rsplit(' ', 1)[0]}… »"
+    return f"{t} #shorts"[:100]
+
+
+def voix(h, work, parties):
+    if eleven.available():
+        try:
+            return eleven.synthesize(h, work, parties)
+        except Exception as e:  # quota épuisé, réseau… : on garde la voix gratuite
+            print(f"ElevenLabs indisponible ({e}), voix gratuite utilisée", flush=True)
+    return voice.synthesize(h, work, parties)
 
 
 def main():
@@ -61,32 +75,37 @@ def main():
     history = json.loads(hist_path.read_text()) if hist_path.exists() else []
 
     candidates = hadiths.pick(args.count * 3, used, seed=today.toordinal())
-    items, accroches = [], []
-    for h in candidates:
-        if len(items) == args.count:
-            break
+    items, accroches, courtes = [], [], []
+    while len(items) < args.count and (candidates or courtes):
         i = len(items)
-        work = out / f"work{h['id']}"
         n = today.toordinal() * 3 + i
-        intro = textes.accroche(h, n, accroches)
-        h["fin"] = textes.fin(n)
-        try:
-            if eleven.available():
-                try:
-                    wav, timeline, dur = eleven.synthesize(h, work, intro)
-                except Exception as e:  # quota épuisé, réseau… : on garde la voix gratuite
-                    print(f"ElevenLabs indisponible ({e}), voix gratuite utilisée", flush=True)
-                    wav, timeline, dur = voice.synthesize(h, work, intro)
-            else:
-                wav, timeline, dur = voice.synthesize(h, work, intro)
-        except Exception as e:  # un hadith qui pose problème : on passe au suivant
-            print(f"Ignoré (voix) {h['id']}: {e}", flush=True)
-            used.append(h["id"])
-            continue
-        bg_name, bg = fonds.choisir(ROOT / "backgrounds", history, work)
-        history.append(bg_name)
+        if candidates:
+            h = candidates.pop(0)
+            work = out / f"work{h['id']}"
+            h["accroche"] = textes.accroche(h, n, accroches)
+            h["question"] = textes.question(h, n)
+            parties = textes.plan(h, h["accroche"], h["question"] + " " + textes.abonne(n))
+            try:
+                son = voix(h, work, parties)
+            except Exception as e:  # un hadith qui pose problème : on passe au suivant
+                print(f"Ignoré (voix) {h['id']}: {e}", flush=True)
+                used.append(h["id"])
+                continue
+            if son[2] + 1.2 < DUREE_MINI:
+                print(f"Trop court ({son[2]:.0f}s) {h['id']}, gardé en secours", flush=True)
+                courtes.append((h, work, parties, son))
+                continue
+        else:  # mieux vaut une vidéo un peu courte que pas de vidéo
+            h, work, parties, son = courtes.pop(0)
+        wav, timeline, dur, debuts = son
+        noms, bgs = [], []
+        for _ in range(FONDS_PAR_VIDEO):
+            bg_name, bg = fonds.choisir(ROOT / "backgrounds", history, work)
+            history.append(bg_name)
+            noms.append(bg_name)
+            bgs.append(bg)
         name = f"hadith-{today.isoformat()}-{i + 1}.mp4"
-        total = video.render(wav, timeline, dur, reference_line(h["sources"]), bg, out / name, work)
+        total = video.render(wav, timeline, dur, reference_line(h["sources"]), bgs, out / name, work, debuts, h["accroche"])
         hh, mm = map(int, SLOTS[i % len(SLOTS)].split(":"))
         when = dt.datetime.combine(today, dt.time(hh, mm), PARIS).astimezone(dt.timezone.utc)
         items.append({
@@ -98,11 +117,11 @@ def main():
             "hadith_id": h["id"],
             "source_url": h["url"],
             "duration": round(total, 1),
-            "background": bg_name,
+            "background": ", ".join(noms),
         })
         used.append(h["id"])
-        accroches.append(intro)
-        print(f"TEXTE | {intro} | {h['text']} | {h['explanation']} | {h['fin']} | {bg_name}", flush=True)
+        accroches.append(h["accroche"])
+        print("TEXTE | " + " | ".join(f"[{p}] {t}" for p, t in parties) + f" | {noms}", flush=True)
         print(f"OK {name} ({total:.1f}s) – {h['title']}", flush=True)
 
     if len(items) < args.count:
