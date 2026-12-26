@@ -18,8 +18,10 @@ RELATIONS = [
     (r"col[èe]re", ["La colère monte ? Écoute ça.", "Avant de t'énerver, écoute ce hadith."],
      "Qu'est-ce qui t'aide à te calmer ?"),
     (r"douceur|\bdoux|sour(?:ire|iant)|bont[ée]|mis[ée]ricord|bienveill|pudeur|comportement|caract[èe]re", ["Tu veux être quelqu'un de meilleur ? Écoute.", "Un petit geste peut tout changer. Écoute.",
-     "Ton comportement parle pour toi. Écoute."],
-     "Quel petit geste tu vas faire aujourd'hui ?"),
+     "Ton comportement parle pour toi. Écoute.", "Et si tu changeais une seule chose aujourd'hui ?",
+     "Comment les gens se sentent avec toi ? Écoute."],
+     ["Quel petit geste tu vas faire aujourd'hui ?", "Qui est la personne la plus gentille que tu connais ?",
+      "Et toi, qu'est-ce que tu veux améliorer ?", "À qui tu vas faire plaisir aujourd'hui ?"]),
     (r"orgueil|m[ée]pris|moqu|rabaiss|arrogan", ["On t'a déjà regardé de haut ? Écoute ça.", "Avant de juger quelqu'un, écoute."],
      "Tu as déjà été jugé trop vite ?"),
     (r"[ée]loge|compliment|flatt|vanter", ["On te fait des compliments ? Écoute ça.", "Tu aimes qu'on te complimente ? Écoute."],
@@ -107,7 +109,7 @@ def accroche(h, n, deja=()):
     for liste in (choix, GENERAL):
         k = len(liste)
         for j in range(k):
-            p = liste[(n + j) % k]
+            p = liste[(n // 3 + n % 3 + j) % k]  # change d'un jour à l'autre, pas seulement dans la journée
             if p not in deja:
                 return p
     return GENERAL[n % len(GENERAL)]
@@ -116,7 +118,7 @@ def accroche(h, n, deja=()):
 def question(h, n):
     for motif, _, q in THEMES:
         if re.search(motif, _theme(h["title"]), re.I):
-            return q
+            return q if isinstance(q, str) else q[(n // 3 + n % 3) % len(q)]
     return QUESTIONS[n % len(QUESTIONS)]
 
 

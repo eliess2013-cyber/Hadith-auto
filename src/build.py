@@ -30,10 +30,16 @@ def reference_line(sources):
     return "Rapporté par " + " et ".join(NAMES[s] for s in sources)
 
 
+def titre(h):
+    """Titre sans guillemets orphelins aux extrémités."""
+    t = h["title"].strip(" «»")
+    return t.strip('" ') if t.count('"') % 2 else t
+
+
 def caption(h):
     return (
         f"{h['accroche']}\n\n"
-        f"« {h['title'].strip(' «»')} » 🤍\n\n"
+        f"« {titre(h)} » 🤍\n\n"
         f"📖 {reference_line(h['sources'])}\n"
         f"Source : HadeethEnc.com\n\n"
         f"💬 {h['question']}\n"
@@ -43,7 +49,7 @@ def caption(h):
 
 
 def yt_title(h):
-    t = h["title"].strip(" «»")
+    t = titre(h)
     if len(t) > 80:  # titre trop long : l'accroche d'abord, puis le début du hadith
         t = f"{h['accroche']} « {t[:88 - len(h['accroche'])].rsplit(' ', 1)[0]}… »"
     return f"{t} #shorts"[:100]
