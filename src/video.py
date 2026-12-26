@@ -49,6 +49,12 @@ def group_words(timeline):
     return out
 
 
+def _titre(t):
+    """Une phrase par ligne, et jamais de « ? » seul au début d'une ligne."""
+    t = re.sub(r" ([?!:;»…])", "\u00a0\\1", t)
+    return re.sub(r"(?<=[?!.…]) ", r"\\N", t)
+
+
 def _grand_salawat(t):
     """Le symbole ﷺ est minuscule dans la police normale : on l'agrandit."""
     return t.replace("ﷺ", "{\\fnNoto Naskh Arabic\\fs150}ﷺ{\\r}")
@@ -66,7 +72,7 @@ ScaledBorderAndShadow: yes
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: Sub,{FONT},76,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,1,0,0,0,100,100,0,0,1,5,2,5,90,90,0,1
 Style: Ref,{REF_FONT},54,&H00FFFFFF,&H00FFFFFF,&H00000000,&H78000000,1,0,0,0,100,100,0,0,3,3,0,8,110,110,190,1
-Style: Partie,{FONT},46,{OR},{OR},&H00000000,&H64000000,1,0,0,0,100,100,2,0,1,4,2,8,90,90,290,1
+Style: Partie,{FONT},46,{OR},{OR},&H00000000,&H64000000,1,0,0,0,100,100,2,0,1,4,2,8,90,90,325,1
 Style: Accroche,{FONT},98,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,1,0,0,0,100,100,0,0,1,7,3,5,80,80,0,1
 Style: Abonne,{FONT},72,{OR},{OR},&H00000000,&H64000000,1,0,0,0,100,100,0,0,1,6,2,5,80,80,0,1
 
@@ -77,7 +83,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     # l'accroche s'affiche en grand et en entier dès la première image : c'est elle qui retient le pouce
     fin_accroche = debuts.get("hadith", 0)
     if fin_accroche > 0.5:
-        lines.append(f"Dialogue: 2,{_ts(0)},{_ts(fin_accroche)},Accroche,,0,0,0,,{{\\pos({W // 2},{int(H * 0.45)})\\fad(0,150)}}{_esc(accroche)}")
+        lines.append(f"Dialogue: 2,{_ts(0)},{_ts(fin_accroche)},Accroche,,0,0,0,,{{\\pos({W // 2},{int(H * 0.45)})\\fad(0,150)}}{_titre(_esc(accroche))}")
     noms = [(n, t) for n, t in debuts.items()]
     for i, (n, t) in enumerate(noms):
         if n in PARTIES:

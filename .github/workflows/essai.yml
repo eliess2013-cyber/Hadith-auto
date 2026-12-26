@@ -18,6 +18,8 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg fonts-dejavu-core fonts-noto-core >/dev/null
           pip install -q -r requirements.txt
+      - name: Relire les textes des 8 prochains jours
+        run: python src/apercu.py 8
       - name: Fabriquer 3 vidéos d'essai
         env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}

@@ -108,7 +108,7 @@ def _lire(hid):
         "url": f"https://hadeethenc.com/fr/browse/hadith/{hid}",
     }
     # assez de matière pour dépasser la minute, sinon on passe
-    if not item["explication"] or textes.longueur(textes.plan(item, "x" * 40, "x" * 80)) < textes.MINI_CARACTERES:
+    if len(item["explication"]) < textes.MINI_EXPLICATION or textes.longueur(textes.plan(item, "x" * 40, "x" * 80)) < textes.MINI_CARACTERES:
         return None
     return item
 
@@ -151,11 +151,11 @@ def pick(count, used_ids, seed=None):
     # 7 h et 20 h : nos rapports avec les autres ; 12 h : le cœur. Les autres rubriques servent de secours.
     for i in range(count):
         for source in ("rca", "cra", "rca")[i % 3]:
-            for _ in range(8):
+            for _ in range(14):
                 item = next(flux[source], None)
                 if item is None:
                     break
-                if len(item["text"]) > IDEAL_HADITH_CHARS or not textes.a_un_theme(item["title"], item["text"]):
+                if len(item["text"]) > IDEAL_HADITH_CHARS or not item["lecons"] or not textes.a_un_theme(item["title"], item["text"]):
                     reserve.append(item)  # correct, mais on cherche d'abord court et parlant
                     continue
                 chosen.append(item)
@@ -165,6 +165,7 @@ def pick(count, used_ids, seed=None):
         if len(chosen) <= i:
             if not reserve:
                 break
+            reserve.sort(key=lambda x: (not x["lecons"], not textes.a_un_theme(x["title"], x["text"])))
             chosen.append(reserve.pop(0))
     if not chosen:
         raise RuntimeError("Aucun hadith trouvé")

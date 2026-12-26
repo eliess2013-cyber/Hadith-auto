@@ -15,6 +15,8 @@ RELATIONS = [
      "Qu'est-ce qui t'aide à te calmer ?"),
     (r"orgueil|m[ée]pris|moqu|rabaiss|arrogan", ["On t'a déjà regardé de haut ? Écoute ça.", "Avant de juger quelqu'un, écoute."],
      "Tu as déjà été jugé trop vite ?"),
+    (r"[ée]loge|compliment|flatt|vanter", ["On te fait des compliments ? Écoute ça.", "Tu aimes qu'on te complimente ? Écoute."],
+     "Un compliment t'a déjà gêné ?"),
     (r"injust|opprim|trahi|promess|tromp", ["On t'a fait du tort ? Écoute ça.", "On t'a déjà déçu ? Écoute."],
      "Et toi, tu tiens toujours tes promesses ?"),
     (r"parents?\b|m[èe]re\b", ["Pense à tes parents, et écoute ça.", "Tes parents comptent pour toi ? Écoute."],
@@ -52,12 +54,17 @@ def adapte(titre, texte):
 
 
 def a_un_theme(titre, texte):
-    return any(re.search(m, titre, re.I) for m, *_ in THEMES)
+    return any(re.search(m, _theme(titre), re.I) for m, *_ in THEMES)
+
+
+def _theme(titre):
+    """Titre sans les formules entre parenthèses : « la paix et le salut » ne parle pas de saluer."""
+    return re.sub(r"\([^)]*\)", " ", titre)
 
 
 def relation(titre):
     """Vrai si le hadith parle de nos rapports avec les autres : le thème qui marche le mieux."""
-    return any(re.search(m, titre, re.I) for m, *_ in RELATIONS)
+    return any(re.search(m, _theme(titre), re.I) for m, *_ in RELATIONS)
 
 
 GENERAL = [
@@ -89,7 +96,7 @@ ABONNE = [
 
 def accroche(h, n, deja=()):
     """Accroche liée au thème du hadith, jamais deux fois la même le même jour."""
-    choix = [p for motif, ps, _ in THEMES if re.search(motif, h["title"], re.I) for p in ps]
+    choix = [p for motif, ps, _ in THEMES if re.search(motif, _theme(h["title"]), re.I) for p in ps]
     for liste in (choix[:2], GENERAL):
         k = len(liste)
         for j in range(k):
@@ -101,7 +108,7 @@ def accroche(h, n, deja=()):
 
 def question(h, n):
     for motif, _, q in THEMES:
-        if re.search(motif, h["title"], re.I):
+        if re.search(motif, _theme(h["title"]), re.I):
             return q
     return QUESTIONS[n % len(QUESTIONS)]
 
@@ -135,6 +142,13 @@ HORS_SUJET = re.compile(TECHNIQUE.pattern + r"|d[ée]sob[ée]issan|divergen|sava
 MINI_CARACTERES = 1000
 MAXI_CARACTERES = 1300
 MAXI_EXPLICATION = 620
+MINI_EXPLICATION = 180
+
+
+# Notes de traduction ou d'érudition dans l'explication : incompréhensibles à l'oral
+ERUDIT = re.compile(r"\btome\b|\bpage\b|num[ée]ro|version|\blivre\b|cha[îi]ne|rapporteur|transmetteur|\bterme|\bmots?\b|expression|"
+                    r"[Ss]a parole|[Ss]es paroles|parole du Proph|signifie|sens voulu|c'est[- ][àa][- ]dire|grammat|arabe|litt[ée]ral|"
+                    r"\bAn-Nawaw|\bIbn (?:Hajar|Taymi|Al-Qayyim)|«[^»]{70,}|/|\d{3,}", re.I)
 
 
 def _propre(t):
@@ -146,7 +160,7 @@ def explication(brute, maxi=MAXI_EXPLICATION):
     """Premières phrases de l'explication de HadeethEnc, entières, dans l'ordre et sans rien reformuler."""
     out = ""
     for ph in re.split(r"(?<=[.!?])\s+", _propre(brute)):
-        if HORS_SUJET.search(ph) or len(out) + len(ph) + 1 > maxi:
+        if HORS_SUJET.search(ph) or ERUDIT.search(ph) or len(out) + len(ph) + 1 > maxi:
             break
         out = (out + " " + ph).strip()
     return out
