@@ -1,0 +1,33 @@
+name: Coran - présentation
+on:
+  push:
+    branches: [coran]
+    paths: ["coran/presentation.txt"]
+permissions:
+  contents: write
+jobs:
+  pres:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          pip install -q requests edge-tts
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: |
+          mkdir -p out
+          B=$(grep -q brouillon coran/presentation.txt && echo --brouillon || true)
+          for n in $(grep -oE '^[0-9]+$' coran/presentation.txt); do
+            N=$(printf %03d $n); rm -rf rec work_pres/*.ts; mkdir rec
+            gh release download coran -p "$N-*.mp4" -D rec
+            f=$(ls rec/$N-*.mp4 | grep -v presentation | head -1)
+            o=out/$(basename "$f" .mp4)-presentation.mp4
+            python coran/presentation.py $n "$f" "$o" $B
+            d=$(ffprobe -v error -show_entries format=duration -of csv=p=0 work_pres/p.mp4 | cut -d. -f1)
+            for i in $(seq 0 8); do /usr/bin/ffmpeg -y -v error -ss $((2 + i * d / 7)) -i "$o" -frames:v 1 -vf scale=640:-2 work_pres/q$i.png; done
+            /usr/bin/ffmpeg -y -v error -framerate 1 -i work_pres/q%d.png -vf tile=3x3 -frames:v 1 out/pres-$N.jpg
+          done
+          if [ -n "$B" ]; then gh release upload coran out/*.jpg --clobber; else gh release upload coran out/* --clobber; fi
