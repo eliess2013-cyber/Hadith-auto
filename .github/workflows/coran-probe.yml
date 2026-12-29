@@ -14,7 +14,7 @@ jobs:
       - run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
           pip install -q requests numpy pillow
-          which -a ffmpeg; pip install -q faster-whisper
+          which -a ffmpeg; pip install -q openai-whisper --extra-index-url https://download.pytorch.org/whl/cpu
       - run: grep -q verif coran/essai.txt && python coran/verif.py || true
       - run: for n in $(grep -oE '^[0-9]+$' coran/essai.txt); do python coran/sourate.py $n --out essai; done
       - if: always()

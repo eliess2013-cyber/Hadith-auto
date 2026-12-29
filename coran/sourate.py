@@ -83,11 +83,11 @@ def main():
     assert all(k in T for k in num), "minutage incomplet"
     assert all(T[k][1] > T[k][0] for k in num) and all(T[k][0] >= T[k - 1][1] - 0.3 for k in num[1:]), "minutage incohérent"
     assert abs(T[num[-1]][1] - d) < 8, f"minutage ({T[num[-1]][1]}) et audio ({d}) différents"
-    fa = {t: ImageFont.truetype("fonts_coran/ScheherazadeNew-Regular.ttf", t) for t in (120, 104, 92)}
+    fa = {t: ImageFont.truetype("fonts_coran/ScheherazadeNew-Regular.ttf", t) for t in (150, 124)}
     L = []
     def ligne(s, e, ar, fr, numero=None):
-        larg = fa[120].getlength(ar)
-        t = 120 if larg < 3000 else 104
+        larg = fa[150].getlength(ar)
+        t = 150 if larg < 3000 else 124
         L.append(f"Dialogue: 1,{ts(s)},{ts(e)},Ar,,0,0,0,,{{\\pos({W//2},{H//2+10})\\fs{t}\\fad(250,200)}}{ar}")
         L.append(f"Dialogue: 1,{ts(s)},{ts(e)},Fr,,0,0,0,,{{\\pos({W//2},{H//2+70})\\fad(250,200)}}{fr}")
         if numero: L.append(f"Dialogue: 1,{ts(s)},{ts(e)},Num,,0,0,0,,{{\\fad(250,200)}}{nom_fr} · {numero}")
@@ -125,7 +125,7 @@ Style: Fin,EB Garamond SemiBold,54,&H00B8E3F3,&H00B8E3F3,&H64000000,&H96000000,0
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """ + "\n".join(L) + "\n", encoding="utf-8")
-    ids = (DATA / "paysages.txt").read_text().split(); random.Random(n).shuffle(ids)
+    ids = (DATA / "paysages.txt").read_text().split(); random.Random(7).shuffle(ids); k = n * 5 % len(ids); ids = ids[k:] + ids[:k]
     besoin, somme = [], 0
     for i in ids:
         besoin.append(i); somme += 12
@@ -133,7 +133,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     fond = reel(besoin, CACHE / f"reel{n}.mp4")
     dest = out / f"{n:03d}-{re.sub(r'[^A-Za-z-]', '', nom_fr)}.mp4"
     subprocess.run([FF, "-y", "-v", "error", "-stream_loop", "-1", "-i", str(fond), "-i", str(audio), "-filter_complex",
-        f"[0:v]trim=duration={total:.2f},setpts=PTS-STARTPTS,colorchannelmixer=rr=0.62:gg=0.62:bb=0.62,ass=coran.ass:fontsdir=fonts_coran:shaping=complex,fade=t=in:d=0.8,fade=t=out:st={total-1.2:.2f}:d=1.2[v];"
+        f"[0:v]trim=duration={total:.2f},setpts=PTS-STARTPTS,colorchannelmixer=rr=0.68:gg=0.68:bb=0.68,ass=coran.ass:fontsdir=fonts_coran:shaping=complex,fade=t=in:d=0.8,fade=t=out:st={total-1.2:.2f}:d=1.2[v];"
         f"[1:a]adelay={int(INTRO*1000)}:all=1,apad,atrim=0:{total:.2f},loudnorm=I=-14:TP=-1.5:LRA=11[a]",
         "-map", "[v]", "-map", "[a]", "-t", f"{total:.2f}", "-r", str(FPS), "-c:v", "libx264", "-preset", "veryfast", "-crf", "22",
         "-maxrate", f"{int(min(6000, 1.8e9 * 8 / total / 1000 - 180))}k", "-bufsize", "12M", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-ar", "48000",
