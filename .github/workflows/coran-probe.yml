@@ -1,18 +1,27 @@
-name: Coran - repérage
+name: Coran - essai
 on:
   push:
     branches: [coran]
-    paths: ["coran/probe.py"]
+    paths: ["coran/essai.txt"]
 permissions:
   contents: write
 jobs:
-  probe:
+  essai:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null && pip install -q requests
-      - run: python coran/probe.py
       - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          pip install -q requests numpy pillow
+          mkdir -p fonts_coran && cd fonts_coran
+          curl -sfLO https://raw.githubusercontent.com/google/fonts/main/ofl/scheherazadenew/ScheherazadeNew-Regular.ttf
+          curl -sfL -o CG.ttf "https://raw.githubusercontent.com/google/fonts/main/ofl/cormorantgaramond/CormorantGaramond%5Bwght%5D.ttf"
+          pip install -q fonttools && fonttools varLib.instancer CG.ttf wght=600 --update-name-table -o CormorantGaramond-SemiBold.ttf && rm CG.ttf; ls -la
+      - run: grep -q verif coran/essai.txt && python coran/verif.py || true
+      - run: for n in $(grep -oE '^[0-9]+$' coran/essai.txt); do python coran/sourate.py $n --out essai; done
+      - if: always()
+        run: |
           git config user.name "hadith-bot"; git config user.email "hadith-bot@users.noreply.github.com"
-          git add coran && git commit -m "Repérage" && git push
+          mkdir -p essai && find essai -size +90M -delete
+          git add coran essai && git commit -m "Essai coran" && git pull --rebase -q && git push
