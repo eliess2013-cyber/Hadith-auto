@@ -1,0 +1,4070 @@
+{
+ "reads_status": 200,
+ "reads": [
+  {
+   "id": 1,
+   "name": "إبراهيم الأخضر",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/ibrahim-akhdar/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 2,
+   "name": "إبراهيم الجبرين",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/ibrahim-jibreen/r1/",
+   "soar_count": 107
+  },
+  {
+   "id": 3,
+   "name": "إبراهيم العسيري",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/ibrahim-asiri/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 4,
+   "name": "شيخ أبو بكر الشاطري",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/abubakr-shatri/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 5,
+   "name": "أحمد بن علي العجمي",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/ahmad-ajmi/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 6,
+   "name": "أحمد الحواشي",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/ahmad-hawashi/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 7,
+   "name": "أحمد سعود",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/ahmad-saud/r1/",
+   "soar_count": 30
+  },
+  {
+   "id": 8,
+   "name": "أحمد صابر",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/ahmad-saber/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 9,
+   "name": "أحمد نعينع",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/ahmad-naina/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 10,
+   "name": "أكرم العلاقمي",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/akram-alaqmi/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 11,
+   "name": "الحسيني العزازي",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/husayni-azazi/r1/",
+   "soar_count": 57
+  },
+  {
+   "id": 12,
+   "name": "إدريس أبكر",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/idrees-abkar/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 13,
+   "name": "الزين محمد أحمد",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/zain-ahmad/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 14,
+   "name": "القارئ ياسين",
+   "rewaya": "ورش عن نافع",
+   "folder_url": "https://cdn.mp3quran.net/audio/yassen-jazairi/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 15,
+   "name": "العشري عمران",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/ashri-omran/r1/",
+   "soar_count": 113
+  },
+  {
+   "id": 16,
+   "name": "العيون الكوشي",
+   "rewaya": "ورش عن نافع",
+   "folder_url": "https://cdn.mp3quran.net/audio/laayoun-kouchi/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 17,
+   "name": "توفيق الصايغ",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/tawfeeq-sayegh/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 18,
+   "name": "جمال شاكر عبدالله",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/jamal-abdullah/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 19,
+   "name": "حمد الدغريري",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/hamad-daghriri/r1/",
+   "soar_count": 88
+  },
+  {
+   "id": 20,
+   "name": "خالد الجليل",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/khalid-jalil/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 21,
+   "name": "خالد القحطاني",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/khalid-qahtani/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 22,
+   "name": "خالد عبدالكافي",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/khalid-abdulkafi/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 23,
+   "name": "خالد الوهيبي",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/khalid-wahaibi/r1/",
+   "soar_count": 25
+  },
+  {
+   "id": 24,
+   "name": "خليفة الطنيجي",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/khalifa-tunaiji/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 25,
+   "name": "داود حمزة",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/dawood-hamza/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 26,
+   "name": "رشيد إفراد",
+   "rewaya": "ورش عن نافع",
+   "folder_url": "https://cdn.mp3quran.net/audio/rachid-ifrad/r1/",
+   "soar_count": 47
+  },
+  {
+   "id": 27,
+   "name": "رشيد بلعالية",
+   "rewaya": "ورش عن نافع",
+   "folder_url": "https://cdn.mp3quran.net/audio/rachid-belalia/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 28,
+   "name": "زكريا حمامة",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/zakaria-hamama/r1/",
+   "soar_count": 7
+  },
+  {
+   "id": 30,
+   "name": "سعد الغامدي",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 31,
+   "name": "سعود الشريم",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/saud-shuraim/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 32,
+   "name": "سهل ياسين",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/sahl-yassin/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 33,
+   "name": "زكي داغستاني",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/zaki-daghistani/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 34,
+   "name": "سامي الحسن",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/sami-hassan/r1/",
+   "soar_count": 28
+  },
+  {
+   "id": 35,
+   "name": "سامي الدوسري",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/sami-dosari/r1/",
+   "soar_count": 53
+  },
+  {
+   "id": 36,
+   "name": "سيد رمضان",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/sayed-ramadan/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 37,
+   "name": "شعبان الصياد",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/shaban-sayyad/r1/",
+   "soar_count": 65
+  },
+  {
+   "id": 38,
+   "name": "شيرزاد عبدالرحمن طاهر",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/shirzad-taher/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 39,
+   "name": "صابر عبدالحكم",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 40,
+   "name": "صالح الصاهود",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/saleh-sahood/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 41,
+   "name": "صالح آل طالب",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/saleh-talib/r1/",
+   "soar_count": 32
+  },
+  {
+   "id": 42,
+   "name": "صالح الهبدان",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/saleh-habdan/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 43,
+   "name": "صلاح البدير",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/salah-budair/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 44,
+   "name": "صلاح الهاشم",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/salah-hashim/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 45,
+   "name": "صلاح الهاشم",
+   "rewaya": "قالون عن نافع",
+   "folder_url": "https://cdn.mp3quran.net/audio/salah-hashim/r2/",
+   "soar_count": 7
+  },
+  {
+   "id": 46,
+   "name": "صلاح بو خاطر",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 48,
+   "name": "عادل ريان",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/adel-rayyan/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 49,
+   "name": "عبدالبارئ الثبيتي",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 50,
+   "name": "عبدالبارئ محمد",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/abdulbari-muhammad/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 51,
+   "name": "عبدالباسط عبدالصمد",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 52,
+   "name": "عبدالباسط عبدالصمد",
+   "rewaya": "ورش عن نافع",
+   "folder_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r2/",
+   "soar_count": 114
+  },
+  {
+   "id": 53,
+   "name": "عبدالباسط عبدالصمد",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/",
+   "soar_count": 114
+  },
+  {
+   "id": 54,
+   "name": "عبدالرحمن السديس",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/abdulrahman-sudais/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 55,
+   "name": "عبدالعزيز الأحمد",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 56,
+   "name": "عبدالعزيز الزهراني",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/abdulaziz-zahrani/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 57,
+   "name": "عبدالله البريمي",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/abdullah-buraimi/r1/",
+   "soar_count": 69
+  },
+  {
+   "id": 58,
+   "name": "عبدالله البعيجان",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/abdullah-buaijan/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 59,
+   "name": "عبدالله المطرود",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/abdullah-matrood/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 60,
+   "name": "عبدالله بصفر",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/abdullah-basfar/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 61,
+   "name": "عبدالله خياط",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/abdullah-khayyat/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 62,
+   "name": "عبدالله عواد الجهني",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/abdullah-juhani/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 63,
+   "name": "عبدالله غيلان",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/abdullah-ghailan/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 64,
+   "name": "عبدالرشيد صوفي",
+   "rewaya": "خلف عن حمزة",
+   "folder_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 65,
+   "name": "عبدالرشيد صوفي",
+   "rewaya": "السوسي عن أبي عمرو",
+   "folder_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r2/",
+   "soar_count": 114
+  },
+  {
+   "id": 66,
+   "name": "عبدالمحسن الحارثي",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/abdulmohsen-harthi/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 67,
+   "name": "عبدالمحسن القاسم",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/abdulmohsen-qasim/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 68,
+   "name": "عبدالمحسن العسكر",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/abdulmohsen-askar/r1/",
+   "soar_count": 4
+  },
+  {
+   "id": 69,
+   "name": "عبدالمحسن العبيكان",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/abdulmohsen-obaikan/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 70,
+   "name": "عبدالهادي أحمد كناكري",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/abdulhadi-kanakeri/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 71,
+   "name": "عبدالودود حنيف",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/abdulwadood-haneef/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 72,
+   "name": "عبدالولي الأركاني",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/abdulwali-arkani/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 73,
+   "name": "علي أبو هاشم",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/ali-abuhashim/r1/",
+   "soar_count": 14
+  },
+  {
+   "id": 74,
+   "name": "علي بن عبدالرحمن الحذيفي",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/ali-hudhaifi/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 75,
+   "name": "علي بن عبدالرحمن الحذيفي",
+   "rewaya": "قالون عن نافع",
+   "folder_url": "https://cdn.mp3quran.net/audio/ali-hudhaifi/r2/",
+   "soar_count": 114
+  },
+  {
+   "id": 76,
+   "name": "علي جابر",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/ali-jaber/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 77,
+   "name": "علي حجاج السويسي",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/ali-souissi/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 78,
+   "name": "عماد زهير حافظ",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/imad-hafez/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 80,
+   "name": "عمر القزابري",
+   "rewaya": "ورش عن نافع",
+   "folder_url": "https://cdn.mp3quran.net/audio/omar-kazabri/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 81,
+   "name": "فارس عباد",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/fares-abbad/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 82,
+   "name": "فهد العتيبي",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/fahad-otaibi/r1/",
+   "soar_count": 8
+  },
+  {
+   "id": 83,
+   "name": "فهد الكندري",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/fahad-kandari/r1/",
+   "soar_count": 77
+  },
+  {
+   "id": 84,
+   "name": "فواز الكعبي",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/fawaz-kaabi/r1/",
+   "soar_count": 49
+  },
+  {
+   "id": 85,
+   "name": "لافي العوني",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/lafi-oni/r1/",
+   "soar_count": 84
+  },
+  {
+   "id": 86,
+   "name": "ناصر القطامي",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/nasser-qatami/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 87,
+   "name": "نبيل الرفاعي",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/nabil-rifai/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 88,
+   "name": "نعمة الحسان",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/neama-hassan/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 89,
+   "name": "هاني الرفاعي",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/hani-rifai/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 90,
+   "name": "وليد الدليمي",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/waleed-dulaimi/r1/",
+   "soar_count": 58
+  },
+  {
+   "id": 91,
+   "name": "وليد النائحي",
+   "rewaya": "قالون عن نافع من طريق أبي نشيط",
+   "folder_url": "https://cdn.mp3quran.net/audio/waleed-naehi/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 92,
+   "name": "ياسر الدوسري",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 93,
+   "name": "ياسر القرشي",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/yasser-qurashi/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 94,
+   "name": "ياسر الفيلكاوي",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/yasser-faylakawi/r1/",
+   "soar_count": 87
+  },
+  {
+   "id": 96,
+   "name": "يحيى حوا",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/yahya-hawwa/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 97,
+   "name": "يوسف الشويعي",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/yousef-shoaey/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 100,
+   "name": "ماجد العنزي",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/majed-anazi/r1/",
+   "soar_count": 113
+  },
+  {
+   "id": 102,
+   "name": "ماهر المعيقلي",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/maher-muaiqly/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 103,
+   "name": "ماهر المعيقلي",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/maher-muaiqly/r2/",
+   "soar_count": 38
+  },
+  {
+   "id": 104,
+   "name": "محمد الأيراوي",
+   "rewaya": "ورش عن نافع من طريق الأزرق",
+   "folder_url": "https://cdn.mp3quran.net/audio/muhammad-iraoui/r1/",
+   "soar_count": 111
+  },
+  {
+   "id": 105,
+   "name": "محمد البراك",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/muhammad-barrak/r1/",
+   "soar_count": 63
+  },
+  {
+   "id": 106,
+   "name": "محمد الطبلاوي",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/muhammad-tablawi/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 107,
+   "name": "محمد اللحيدان",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/muhammad-luhaidan/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 108,
+   "name": "محمد المحيسني",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/muhammad-muhaisni/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 109,
+   "name": "محمد أيوب",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 110,
+   "name": "محمد صالح عالم شاه",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/muhammad-shah/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 111,
+   "name": "محمد جبريل",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/muhammad-jibreel/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 112,
+   "name": "محمد صديق المنشاوي",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 113,
+   "name": "محمد صديق المنشاوي",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r2/",
+   "soar_count": 114
+  },
+  {
+   "id": 114,
+   "name": "محمد صديق المنشاوي",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r3/",
+   "soar_count": 114
+  },
+  {
+   "id": 115,
+   "name": "محمد عبدالكريم",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/muhammad-abdulkareem/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 116,
+   "name": "محمد عبدالحكيم سعيد العبدالله",
+   "rewaya": "البزي وقنبل عن ابن كثير",
+   "folder_url": "https://cdn.mp3quran.net/audio/muhammad-abdullah/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 117,
+   "name": "محمد عبدالحكيم سعيد العبدالله",
+   "rewaya": "الدوري عن الكسائي",
+   "folder_url": "https://cdn.mp3quran.net/audio/muhammad-abdullah/r2/",
+   "soar_count": 114
+  },
+  {
+   "id": 118,
+   "name": "محمود خليل الحصري",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/mahmoud-husary/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 119,
+   "name": "محمود خليل الحصري",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/mahmoud-husary/r2/",
+   "soar_count": 114
+  },
+  {
+   "id": 120,
+   "name": "محمود خليل الحصري",
+   "rewaya": "ورش عن نافع",
+   "folder_url": "https://cdn.mp3quran.net/audio/mahmoud-husary/r3/",
+   "soar_count": 114
+  },
+  {
+   "id": 121,
+   "name": "محمود علي البنا",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/mahmoud-banna/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 122,
+   "name": "محمود علي البنا",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/mahmoud-banna/r2/",
+   "soar_count": 114
+  },
+  {
+   "id": 123,
+   "name": "مشاري العفاسي",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/mishary-alafasy/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 124,
+   "name": "مشاري العفاسي",
+   "rewaya": "الدوري عن الكسائي",
+   "folder_url": "https://cdn.mp3quran.net/audio/mishary-alafasy/r2/",
+   "soar_count": 6
+  },
+  {
+   "id": 125,
+   "name": "مصطفى إسماعيل",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/mustafa-ismail/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 126,
+   "name": "مصطفى اللاهوني",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/mustafa-lahouni/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 127,
+   "name": "مصطفى رعد العزاوي",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/mustafa-azzawi/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 128,
+   "name": "معمر الأندونيسي",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/muammar-za/r1/",
+   "soar_count": 8
+  },
+  {
+   "id": 129,
+   "name": "مفتاح السلطني",
+   "rewaya": "الدوري عن أبي عمرو",
+   "folder_url": "https://cdn.mp3quran.net/audio/muftah-saltani/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 133,
+   "name": "ماهر المعيقلي",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/maher-muaiqly/r3/",
+   "soar_count": 114
+  },
+  {
+   "id": 134,
+   "name": "محمد سايد",
+   "rewaya": "ورش عن نافع",
+   "folder_url": "https://cdn.mp3quran.net/audio/muhammad-saayed/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 135,
+   "name": "عبدالرحمن السويّد",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/abdulrahman-suwayid/r1/",
+   "soar_count": 113
+  },
+  {
+   "id": 136,
+   "name": "عبدالإله بن عون",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/abdulelah-aoun/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 137,
+   "name": "أحمد طالب بن حميد",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/ahmad-humaid/r1/",
+   "soar_count": 107
+  },
+  {
+   "id": 138,
+   "name": "نورين محمد صديق",
+   "rewaya": "الدوري عن أبي عمرو",
+   "folder_url": "https://cdn.mp3quran.net/audio/noreen-siddiq/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 139,
+   "name": "ماجد الزامل",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/majed-zamil/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 149,
+   "name": "ماهر شخاشيرو",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/maher-shakhashiro/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 150,
+   "name": "محمد المنشد",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/muhammad-monshed/r1/",
+   "soar_count": 110
+  },
+  {
+   "id": 151,
+   "name": "محمود الشيمي",
+   "rewaya": "الدوري عن الكسائي",
+   "folder_url": "https://cdn.mp3quran.net/audio/mahmoud-sheimy/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 152,
+   "name": "ياسر سلامة",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/yasser-salama/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 153,
+   "name": "أخيل عبدالحي روا",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/akhil-rawa/r1/",
+   "soar_count": 4
+  },
+  {
+   "id": 154,
+   "name": "أستاذ زامري",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/zamri-abdullah/r1/",
+   "soar_count": 7
+  },
+  {
+   "id": 159,
+   "name": "خالد المهنا",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/khalid-mohanna/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 160,
+   "name": "عادل الكلباني",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/adel-kalbani/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 161,
+   "name": "موسى بلال",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/musa-bilal/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 162,
+   "name": "حسين آل الشيخ",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/hussain-sheikh/r1/",
+   "soar_count": 109
+  },
+  {
+   "id": 163,
+   "name": "حاتم فريد الواعر",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/hatem-waer/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 164,
+   "name": "إبراهيم الجرمي",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/ibrahim-jormy/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 165,
+   "name": "محمود الرفاعي",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/mahmoud-rifai/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 166,
+   "name": "ناصر العبيد",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/nasser-obaid/r1/",
+   "soar_count": 67
+  },
+  {
+   "id": 167,
+   "name": "واصل المذن",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/wasel-methen/r1/",
+   "soar_count": 9
+  },
+  {
+   "id": 169,
+   "name": "عبدالبارئ محمد",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/abdulbari-muhammad/r2/",
+   "soar_count": 91
+  },
+  {
+   "id": 178,
+   "name": "إبراهيم الدوسري",
+   "rewaya": "ورش عن نافع",
+   "folder_url": "https://cdn.mp3quran.net/audio/ibrahim-dosari/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 180,
+   "name": "مفتاح السلطني",
+   "rewaya": "الدوري عن الكسائي",
+   "folder_url": "https://cdn.mp3quran.net/audio/muftah-saltani/r2/",
+   "soar_count": 114
+  },
+  {
+   "id": 181,
+   "name": "جمعان العصيمي",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/jamaan-osaimi/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 182,
+   "name": "مفتاح السلطني",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/muftah-saltani/r3/",
+   "soar_count": 114
+  },
+  {
+   "id": 183,
+   "name": "رضية عبدالرحمن",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/rodziah-abdulrahman/r1/",
+   "soar_count": 4
+  },
+  {
+   "id": 184,
+   "name": "رقية سولونق",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/rogayah-sulong/r1/",
+   "soar_count": 1
+  },
+  {
+   "id": 187,
+   "name": "سيدين عبدالرحمن",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/saidin-abdulrahman/r1/",
+   "soar_count": 4
+  },
+  {
+   "id": 188,
+   "name": "عبدالغني عبدالله",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/abdulghani-abdullah/r1/",
+   "soar_count": 13
+  },
+  {
+   "id": 189,
+   "name": "عبدالله فهمي",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/abdullah-fahmi/r1/",
+   "soar_count": 4
+  },
+  {
+   "id": 190,
+   "name": "محمد الحافظ",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/muhammad-hafiz/r1/",
+   "soar_count": 3
+  },
+  {
+   "id": 191,
+   "name": "محمد حفص علي",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/muhammad-ali/r1/",
+   "soar_count": 5
+  },
+  {
+   "id": 192,
+   "name": "محمد خير النور",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/muhammad-anuar/r1/",
+   "soar_count": 4
+  },
+  {
+   "id": 193,
+   "name": "يوسف بن نوح أحمد",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/yousef-ahmad/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 194,
+   "name": "جمال الدين الزيلعي",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/jamaluddin-zailai/r1/",
+   "soar_count": 8
+  },
+  {
+   "id": 195,
+   "name": "مفتاح السلطني",
+   "rewaya": "شعبة  عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/muftah-saltani/r4/",
+   "soar_count": 77
+  },
+  {
+   "id": 197,
+   "name": "معيض الحارثي",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/moeedh-harthi/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 198,
+   "name": "محمد رشاد الشريف",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/muhammad-shareef/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 199,
+   "name": "أحمد الطرابلسي",
+   "rewaya": "قالون عن نافع",
+   "folder_url": "https://cdn.mp3quran.net/audio/ahmad-tarabulsi/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 201,
+   "name": "أحمد الطرابلسي",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/ahmad-tarabulsi/r2/",
+   "soar_count": 114
+  },
+  {
+   "id": 202,
+   "name": "عبدالله الكندري",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/abdullah-kandari/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 203,
+   "name": "أحمد عامر",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/ahmad-amer/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 204,
+   "name": "إبراهيم السعدان",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/ibrahim-saadan/r1/",
+   "soar_count": 50
+  },
+  {
+   "id": 205,
+   "name": "أحمد الحذيفي",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/ahmad-hudhaifi/r1/",
+   "soar_count": 110
+  },
+  {
+   "id": 206,
+   "name": "محمد عثمان خان",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/muhammad-khan/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 207,
+   "name": "يوسف الدغوش",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/youssef-edghouch/r1/",
+   "soar_count": 26
+  },
+  {
+   "id": 208,
+   "name": "الدوكالي محمد العالم",
+   "rewaya": "قالون عن نافع",
+   "folder_url": "https://cdn.mp3quran.net/audio/dokali-alim/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 209,
+   "name": "وشيار حيدر اربيلي",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/wishear-arbili/r1/",
+   "soar_count": 2
+  },
+  {
+   "id": 210,
+   "name": "محمد عبدالكريم",
+   "rewaya": "ورش عن نافع من طريق أبي بكر الأصبهاني",
+   "folder_url": "https://cdn.mp3quran.net/audio/muhammad-abdulkareem/r2/",
+   "soar_count": 114
+  },
+  {
+   "id": 211,
+   "name": "الفاتح محمد الزبير",
+   "rewaya": "الدوري عن أبي عمرو",
+   "folder_url": "https://cdn.mp3quran.net/audio/fateh-zubair/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 212,
+   "name": "طارق عبدالغني دعوب",
+   "rewaya": "قالون عن نافع",
+   "folder_url": "https://cdn.mp3quran.net/audio/tareq-daawob/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 216,
+   "name": "عثمان الأنصاري",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/othman-ansari/r1/",
+   "soar_count": 76
+  },
+  {
+   "id": 217,
+   "name": "بندر بليلة",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/bandar-baleela/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 218,
+   "name": "خالد الشريمي",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/khalid-shuraimi/r1/",
+   "soar_count": 73
+  },
+  {
+   "id": 219,
+   "name": "وديع اليمني",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/wadee-yamani/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 221,
+   "name": "رعد محمد الكردي",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/raad-kurdi/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 225,
+   "name": "عبدالرحمن العوسي",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/abdulrahman-oosi/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 226,
+   "name": "خالد الغامدي",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/khalid-ghamdi/r1/",
+   "soar_count": 102
+  },
+  {
+   "id": 227,
+   "name": "رمضان شكور",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/ramadan-shakoor/r1/",
+   "soar_count": 65
+  },
+  {
+   "id": 228,
+   "name": "عبدالمجيد الأركاني",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/abdulmajeed-arkani/r1/",
+   "soar_count": 49
+  },
+  {
+   "id": 229,
+   "name": "محمد خليل القارئ",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/muhammad-khalil/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 230,
+   "name": "رامي الدعيس",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/rami-duais/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 231,
+   "name": "هزاع البلوشي",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/hazza-balushi/r1/",
+   "soar_count": 91
+  },
+  {
+   "id": 232,
+   "name": "إبراهيم الدوسري",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/ibrahim-dosari/r2/",
+   "soar_count": 114
+  },
+  {
+   "id": 236,
+   "name": "عبدالرحمن الماجد",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/abdulrahman-majed/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 240,
+   "name": "سلمان العتيبي",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/salman-otaibi/r1/",
+   "soar_count": 75
+  },
+  {
+   "id": 241,
+   "name": "محمد رفعت",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/muhammad-refaat/r1/",
+   "soar_count": 31
+  },
+  {
+   "id": 243,
+   "name": "عبدالله الموسى",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 244,
+   "name": "عبدالله الخلف",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/abdullah-khalaf/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 245,
+   "name": "منصور السالمي",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/mansour-salimi/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 246,
+   "name": "صلاح مصلي",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/salah-musalli/r1/",
+   "soar_count": 49
+  },
+  {
+   "id": 247,
+   "name": "خالد الشارخ",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/khalid-sharekh/r1/",
+   "soar_count": 64
+  },
+  {
+   "id": 248,
+   "name": "ناصر العصفور",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/nasser-asfour/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 250,
+   "name": "محمد البخيت",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/muhammad-bukhait/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 251,
+   "name": "ناصر الماجد",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/nasser-majed/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 252,
+   "name": "أحمد السويلم",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/ahmad-suwailem/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 253,
+   "name": "إسلام صبحي",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/islam-sobhi/r1/",
+   "soar_count": 109
+  },
+  {
+   "id": 254,
+   "name": "بدر التركي",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/badr-turki/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 255,
+   "name": "هيثم الجدعاني",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/haitham-jadani/r1/",
+   "soar_count": 101
+  },
+  {
+   "id": 256,
+   "name": "أحمد خليل شاهين",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/ahmad-shaheen/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 257,
+   "name": "سعد المقرن",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/saad-muqrin/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 258,
+   "name": "عبدالرشيد صوفي",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/",
+   "soar_count": 114
+  },
+  {
+   "id": 259,
+   "name": "أحمد النفيس",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/ahmad-nufais/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 260,
+   "name": "عمر الدريويز",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/omar-duraiwiz/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 261,
+   "name": "رشيد بلعالية",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/rachid-belalia/r2/",
+   "soar_count": 5
+  },
+  {
+   "id": 263,
+   "name": "عبدالعزيز العسيري",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/abdulaziz-asiri/r1/",
+   "soar_count": 72
+  },
+  {
+   "id": 264,
+   "name": "يونس اسويلص",
+   "rewaya": "ورش عن نافع",
+   "folder_url": "https://cdn.mp3quran.net/audio/younes-souilass/r1/",
+   "soar_count": 65
+  },
+  {
+   "id": 265,
+   "name": "أحمد ديبان",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/ahmad-deeban/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 267,
+   "name": "عبدالله كامل",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/abdullah-kamel/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 268,
+   "name": "بيشه وا قادر الكردي",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/peshawa-kurdi/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 269,
+   "name": "محمود خليل الحصري",
+   "rewaya": "الدوري عن أبي عمرو",
+   "folder_url": "https://cdn.mp3quran.net/audio/mahmoud-husary/r4/",
+   "soar_count": 114
+  },
+  {
+   "id": 270,
+   "name": "محمود خليل الحصري",
+   "rewaya": "قالون عن نافع",
+   "folder_url": "https://cdn.mp3quran.net/audio/mahmoud-husary/r5/",
+   "soar_count": 114
+  },
+  {
+   "id": 271,
+   "name": "نذير المالكي",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/nadhir-maliki/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 272,
+   "name": "عكاشة كميني",
+   "rewaya": "الدوري عن الكسائي",
+   "folder_url": "https://cdn.mp3quran.net/audio/okasha-kameny/r1/",
+   "soar_count": 38
+  },
+  {
+   "id": 273,
+   "name": "هيثم الدخين",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/haitham-dukhain/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 274,
+   "name": "محمد أبو سنينة",
+   "rewaya": "قالون عن نافع",
+   "folder_url": "https://cdn.mp3quran.net/audio/muhammad-abusnaina/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 275,
+   "name": "محمد الأمين قنيوة",
+   "rewaya": "قالون عن نافع",
+   "folder_url": "https://cdn.mp3quran.net/audio/muhammad-qeniwa/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 276,
+   "name": "أحمد ديبان",
+   "rewaya": "شعبة  عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/ahmad-deeban/r2/",
+   "soar_count": 114
+  },
+  {
+   "id": 277,
+   "name": "محمود عبدالحكم",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/mahmoud-abdulhakam/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 278,
+   "name": "أحمد ديبان",
+   "rewaya": "قنبل عن ابن كثير",
+   "folder_url": "https://cdn.mp3quran.net/audio/ahmad-deeban/r3/",
+   "soar_count": 114
+  },
+  {
+   "id": 279,
+   "name": "أحمد ديبان",
+   "rewaya": "البزي عن ابن كثير",
+   "folder_url": "https://cdn.mp3quran.net/audio/ahmad-deeban/r4/",
+   "soar_count": 114
+  },
+  {
+   "id": 280,
+   "name": "أحمد ديبان",
+   "rewaya": "قالون عن نافع",
+   "folder_url": "https://cdn.mp3quran.net/audio/ahmad-deeban/r5/",
+   "soar_count": 114
+  },
+  {
+   "id": 281,
+   "name": "عبدالله بخاري",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/abdullah-bukhari/r1/",
+   "soar_count": 79
+  },
+  {
+   "id": 282,
+   "name": "عبدالعزيز التركي",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/abdulaziz-turki/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 283,
+   "name": "مختار الحاج",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/mukhtar-haj/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 284,
+   "name": "عبدالله عبدل",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/abdullah-abdal/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 285,
+   "name": "أحمد ديبان",
+   "rewaya": "الدوري عن أبي عمرو",
+   "folder_url": "https://cdn.mp3quran.net/audio/ahmad-deeban/r6/",
+   "soar_count": 114
+  },
+  {
+   "id": 286,
+   "name": "عبدالله الموسى",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/abdullah-mousa/r2/",
+   "soar_count": 38
+  },
+  {
+   "id": 287,
+   "name": "مروان العكري",
+   "rewaya": "قالون عن نافع",
+   "folder_url": "https://cdn.mp3quran.net/audio/marwan-akri/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 288,
+   "name": "مصطفى إسماعيل",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/mustafa-ismail/r2/",
+   "soar_count": 114
+  },
+  {
+   "id": 289,
+   "name": "أحمد عيسى المعصراوي",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 291,
+   "name": "إبراهيم كشيدان",
+   "rewaya": "قالون عن نافع",
+   "folder_url": "https://cdn.mp3quran.net/audio/ibrahim-kshidan/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 292,
+   "name": "هاشم أبو دلال",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/hashim-abudalal/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 293,
+   "name": "فؤاد الخامري",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/fouad-khamiri/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 294,
+   "name": "سيد أحمد هاشمي",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/sayed-hashemi/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 295,
+   "name": "خالد كريم محمدي",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/khalid-mohammadi/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 296,
+   "name": "عكاشة كميني",
+   "rewaya": "البزي عن ابن كثير",
+   "folder_url": "https://cdn.mp3quran.net/audio/okasha-kameny/r2/",
+   "soar_count": 114
+  },
+  {
+   "id": 297,
+   "name": "مال الله عبدالرحمن الجابر",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/malallah-jaber/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 298,
+   "name": "سلمان الصديق",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/salman-siddiq/r1/",
+   "soar_count": 113
+  },
+  {
+   "id": 299,
+   "name": "حسن صالح",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/hassan-saleh/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 300,
+   "name": "صالح الشمراني",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/saleh-shamrani/r1/",
+   "soar_count": 113
+  },
+  {
+   "id": 301,
+   "name": "أحمد ديبان",
+   "rewaya": "ورش عن نافع من طريق الأزرق",
+   "folder_url": "https://cdn.mp3quran.net/audio/ahmad-deeban/r7/",
+   "soar_count": 114
+  },
+  {
+   "id": 302,
+   "name": "عبدالرحمن الشحات",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/abdulrahman-shahat/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 303,
+   "name": "عيسى عمر سناكو",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/issa-sanankoua/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 304,
+   "name": "هارون بقائي",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/haroon-baqai/r1/",
+   "soar_count": 51
+  },
+  {
+   "id": 305,
+   "name": "علي بن عبدالرحمن الحذيفي",
+   "rewaya": "شعبة  عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/ali-hudhaifi/r3/",
+   "soar_count": 114
+  },
+  {
+   "id": 306,
+   "name": "صالح القريشي",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/saleh-quraishi/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 307,
+   "name": "فيصل الهاجري",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/faisal-hajri/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 309,
+   "name": "أحمد ديبان",
+   "rewaya": "السوسي عن أبي عمرو",
+   "folder_url": "https://cdn.mp3quran.net/audio/ahmad-deeban/r9/",
+   "soar_count": 19
+  },
+  {
+   "id": 310,
+   "name": "أحمد ديبان",
+   "rewaya": "الدوري عن الكسائي",
+   "folder_url": "https://cdn.mp3quran.net/audio/ahmad-deeban/r10/",
+   "soar_count": 13
+  },
+  {
+   "id": 311,
+   "name": "أحمد ديبان",
+   "rewaya": "خلف عن حمزة",
+   "folder_url": "https://cdn.mp3quran.net/audio/ahmad-deeban/r11/",
+   "soar_count": 6
+  },
+  {
+   "id": 313,
+   "name": "أحمد ديبان",
+   "rewaya": "ابن جماز عن أبي جعفر",
+   "folder_url": "https://cdn.mp3quran.net/audio/ahmad-deeban/r13/",
+   "soar_count": 11
+  },
+  {
+   "id": 314,
+   "name": "أنس العمادي",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/anas-emadi/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 315,
+   "name": "عبدالملك العسكر",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/abdulmalik-askar/r1/",
+   "soar_count": 7
+  },
+  {
+   "id": 316,
+   "name": "عبدالكريم الحازمي",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/abdulkareem-hazmi/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 317,
+   "name": "هشام الهراز",
+   "rewaya": "ورش عن نافع",
+   "folder_url": "https://cdn.mp3quran.net/audio/hicham-lharraz/r1/",
+   "soar_count": 113
+  },
+  {
+   "id": 318,
+   "name": "عبدالله المشعل",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/abdullah-mishal/r1/",
+   "soar_count": 11
+  },
+  {
+   "id": 319,
+   "name": "عبدالعزيز سحيم",
+   "rewaya": "ورش عن نافع",
+   "folder_url": "https://cdn.mp3quran.net/audio/abdelaziz-sheim/r1/",
+   "soar_count": 16
+  },
+  {
+   "id": 320,
+   "name": "محمد أيوب",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r2/",
+   "soar_count": 114
+  },
+  {
+   "id": 322,
+   "name": "صابر عبدالحكم",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r2/",
+   "soar_count": 114
+  },
+  {
+   "id": 325,
+   "name": "صابر عبدالحكم",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r5/",
+   "soar_count": 114
+  },
+  {
+   "id": 326,
+   "name": "صابر عبدالحكم",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/saber-abdulhakam/r6/",
+   "soar_count": 114
+  },
+  {
+   "id": 332,
+   "name": "محمود خليل الحصري",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/mahmoud-husary/r6/",
+   "soar_count": 114
+  },
+  {
+   "id": 340,
+   "name": "محمد برهجي",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/muhammad-burhaji/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 10904,
+   "name": "يوسف العيدروس",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/yousef-aidarous/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 10905,
+   "name": "حسن الدغريري",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/hassan-daghriri/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 10906,
+   "name": "محمد الفقيه",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/muhammad-faqih/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 10908,
+   "name": "جنيد آدم عبدالله",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/junaid-abdullah/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 10909,
+   "name": "خالد الزيادي",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/khalid-ziyadi/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 10910,
+   "name": "الوليد الشمسان",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/waleed-shamsan/r1/",
+   "soar_count": 71
+  },
+  {
+   "id": 10911,
+   "name": "إبراهيم الشهري",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/ibrahim-shahri/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 10912,
+   "name": "محمد الطبلاوي",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/muhammad-tablawi/r2/",
+   "soar_count": 114
+  },
+  {
+   "id": 10913,
+   "name": "عبدالرحمن بن عبدالرزاق البدر",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/abdulrahman-badr/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 10914,
+   "name": "عبدالله القرافي",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/abdullah-qarafi/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 10915,
+   "name": "عبدالبديع غيلان",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/abdulbadi-ghailan/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 10917,
+   "name": "عليجان قوري حمدان",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/alijon-hamdan/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 10918,
+   "name": "محمد الزبيدي",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/muhammad-zubaidi/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 10920,
+   "name": "عبد المجيب بنكيران",
+   "rewaya": "ورش عن نافع",
+   "folder_url": "https://cdn.mp3quran.net/audio/abdelmoujib-benkirane/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 10921,
+   "name": "محمد ديبيروف",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/muhammad-dibirov/r1/",
+   "soar_count": 24
+  },
+  {
+   "id": 10922,
+   "name": "عاصم اللحيدان",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/asim-luhaidan/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 10923,
+   "name": "محمود حرفوش",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/mahmoud-harfoush/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 10924,
+   "name": "محمد صديق المنشاوي",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r4/",
+   "soar_count": 114
+  },
+  {
+   "id": 10925,
+   "name": "أيمن رشدي سويد",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/ayman-rushdi-swaid/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 10926,
+   "name": "مصطفى غربي",
+   "rewaya": "ورش عن نافع",
+   "folder_url": "https://cdn.mp3quran.net/audio/mustapha-gharbi/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 10927,
+   "name": "نور الدين المسلاتي",
+   "rewaya": "قالون عن نافع",
+   "folder_url": "https://cdn.mp3quran.net/audio/nour-al-din-al-maslati/r1/",
+   "soar_count": 114
+  },
+  {
+   "id": 10928,
+   "name": "أنس المالك",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/anas-almalik/r1/",
+   "soar_count": 111
+  },
+  {
+   "id": 10929,
+   "name": "إبراهيم بحول",
+   "rewaya": "حفص عن عاصم",
+   "folder_url": "https://cdn.mp3quran.net/audio/ibrahim-bahoul/r1/",
+   "soar_count": 94
+  }
+ ],
+ "khamiri": {
+  "id": 293,
+  "name": "فؤاد الخامري",
+  "rewaya": "حفص عن عاصم",
+  "folder_url": "https://cdn.mp3quran.net/audio/fouad-khamiri/r1/",
+  "soar_count": 114
+ },
+ "timing1": "[{\"ayah\":1,\"polygon\":\"181.08,18.31 57.54,18.31 57.54,48.94 181.08,48.94\",\"start_time\":0,\"end_time\":2465,\"x\":\"66.48\",\"y\":\"34.46\",\"page\":\"https:\\/\\/www.mp3quran.net\\/api\\/quran_pages_svg\\/001.svg\"},{\"ayah\":2,\"polygon\":\"203.87,49.07 36.74,49.07 36.74,76.22 203.87,76.22\",\"start_time\":2465,\"end_time\":5185,\"x\":\"43.55\",\"y\":\"63.20\",\"page\":\"https:\\/\\/www.mp3quran.net\\/api\\/quran_pages_svg\\/001.svg\"},{\"ayah\":3,\"polygon\":\"229.77,76.22 128.52,76.22 128.52,103.24 229.77,103.24\",\"start_time\":5185,\"end_time\":6825,\"x\":\"135.06\",\"y\":\"91.44\",\"page\":\"https:\\/\\/www.mp3quran.net\\/api\\/quran_pages_svg\\/001.svg\"},{\"ayah\":4,\"polygon\":\"128.52,76.22 12.95,76.22 12.59,103.24 128.52,103.24\",\"start_time\":6825,\"end_time\":8625,\"x\":\"19.84\",\"y\":\"91.45\",\"page\":\"https:\\/\\/www.mp3quran.net\\/api\\/quran_pages_svg\\/001.svg\"},{\"ayah\":5,\"polygon\":\"229.77,103.24 56.04,103.24 56.04,130.26 229.52,131.26\",\"start_time\":8625,\"end_time\":12184,\"x\":\"61.51\",\"y\":\"119.91\",\"page\":\"https:\\/\\/www.mp3quran.net\\/api\\/quran_pages_svg\\/001.svg\"},{\"ayah\":6,\"polygon\":\"56.04,103.24  8.09,103.24 8.09,129.77 229.52,131.26 229.52,160.65 114.20,160.65 114.20,130.39 55.79,130.02\",\"start_time\":12184,\"end_time\":14624,\"x\":\"120.22\",\"y\":\"148.25\",\"page\":\"https:\\/\\/www.mp3quran.net\\/api\\/quran_pages_svg\\/001.svg\"},{\"ayah\":7,\"polygon\":\"113.70,130.39 13.82,130.39 13.82,162.77 37.11,162.77 37.11,189.05 73.48,189.05 73.48,214.95 171.86,214.95 171.86,191.54 204.99,191.54 204.99,160.65 113.70,160.28 113.70,130.39\",\"start_time\":14624,\"end_time\":26079,\"x\":\"79.43\",\"y\":\"205.31\",\"page\":\"https:\\/\\/www.mp3quran.net\\/api\\/quran_pages_svg\\/001.svg\"}]",
+ "v4": [
+  400,
+  "{\"error\":{\"code\":\"unknown_parameter\",\"message\":\"Unknown query parameter: per_page\",\"field\":\"per_page\"}}"
+ ],
+ "v4_k": null,
+ "dur": {
+  "1": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {},
+    {
+     "width": 200,
+     "height": 159
+    }
+   ],
+   "format": {
+    "duration": "26.078685"
+   }
+  },
+  "2": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {},
+    {
+     "width": 200,
+     "height": 159
+    }
+   ],
+   "format": {
+    "duration": "5390.825578"
+   }
+  },
+  "3": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {},
+    {
+     "width": 200,
+     "height": 159
+    }
+   ],
+   "format": {
+    "duration": "3271.210317"
+   }
+  },
+  "4": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {},
+    {
+     "width": 200,
+     "height": 159
+    }
+   ],
+   "format": {
+    "duration": "3450.143696"
+   }
+  },
+  "5": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {},
+    {
+     "width": 200,
+     "height": 159
+    }
+   ],
+   "format": {
+    "duration": "2423.270249"
+   }
+  },
+  "6": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {},
+    {
+     "width": 200,
+     "height": 159
+    }
+   ],
+   "format": {
+    "duration": "2666.350544"
+   }
+  },
+  "7": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {},
+    {
+     "width": 200,
+     "height": 159
+    }
+   ],
+   "format": {
+    "duration": "2974.924785"
+   }
+  },
+  "8": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {},
+    {
+     "width": 200,
+     "height": 159
+    }
+   ],
+   "format": {
+    "duration": "1136.170227"
+   }
+  },
+  "9": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {},
+    {
+     "width": 200,
+     "height": 159
+    }
+   ],
+   "format": {
+    "duration": "2224.258912"
+   }
+  },
+  "10": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {},
+    {
+     "width": 200,
+     "height": 159
+    }
+   ],
+   "format": {
+    "duration": "1370.153265"
+   }
+  },
+  "11": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {},
+    {
+     "width": 200,
+     "height": 159
+    }
+   ],
+   "format": {
+    "duration": "1369.143810"
+   }
+  },
+  "12": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {},
+    {
+     "width": 200,
+     "height": 159
+    }
+   ],
+   "format": {
+    "duration": "1451.471633"
+   }
+  },
+  "13": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {},
+    {
+     "width": 200,
+     "height": 159
+    }
+   ],
+   "format": {
+    "duration": "679.920930"
+   }
+  },
+  "14": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {},
+    {
+     "width": 200,
+     "height": 159
+    }
+   ],
+   "format": {
+    "duration": "675.686122"
+   }
+  },
+  "15": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {},
+    {
+     "width": 200,
+     "height": 159
+    }
+   ],
+   "format": {
+    "duration": "519.377664"
+   }
+  },
+  "16": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {},
+    {
+     "width": 200,
+     "height": 159
+    }
+   ],
+   "format": {
+    "duration": "1381.153968"
+   }
+  },
+  "17": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {},
+    {
+     "width": 200,
+     "height": 159
+    }
+   ],
+   "format": {
+    "duration": "1221.303288"
+   }
+  },
+  "18": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {},
+    {
+     "width": 200,
+     "height": 159
+    }
+   ],
+   "format": {
+    "duration": "1258.255578"
+   }
+  },
+  "19": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {},
+    {
+     "width": 200,
+     "height": 159
+    }
+   ],
+   "format": {
+    "duration": "695.555578"
+   }
+  },
+  "20": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {},
+    {
+     "width": 200,
+     "height": 159
+    }
+   ],
+   "format": {
+    "duration": "923.494286"
+   }
+  },
+  "21": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {},
+    {
+     "width": 200,
+     "height": 159
+    }
+   ],
+   "format": {
+    "duration": "904.856077"
+   }
+  },
+  "22": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {},
+    {
+     "width": 200,
+     "height": 159
+    }
+   ],
+   "format": {
+    "duration": "1042.062744"
+   }
+  },
+  "23": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {},
+    {
+     "width": 200,
+     "height": 159
+    }
+   ],
+   "format": {
+    "duration": "826.555420"
+   }
+  },
+  "24": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {},
+    {
+     "width": 200,
+     "height": 159
+    }
+   ],
+   "format": {
+    "duration": "1028.808549"
+   }
+  },
+  "25": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {},
+    {
+     "width": 200,
+     "height": 159
+    }
+   ],
+   "format": {
+    "duration": "669.484739"
+   }
+  },
+  "26": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {},
+    {
+     "width": 200,
+     "height": 159
+    }
+   ],
+   "format": {
+    "duration": "1045.889569"
+   }
+  },
+  "27": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {},
+    {
+     "width": 200,
+     "height": 159
+    }
+   ],
+   "format": {
+    "duration": "946.226009"
+   }
+  },
+  "28": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {},
+    {
+     "width": 200,
+     "height": 159
+    }
+   ],
+   "format": {
+    "duration": "1092.183424"
+   }
+  },
+  "29": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {},
+    {
+     "width": 200,
+     "height": 159
+    }
+   ],
+   "format": {
+    "duration": "778.445215"
+   }
+  },
+  "30": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {},
+    {
+     "width": 200,
+     "height": 159
+    }
+   ],
+   "format": {
+    "duration": "638.061837"
+   }
+  },
+  "31": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {},
+    {
+     "width": 200,
+     "height": 159
+    }
+   ],
+   "format": {
+    "duration": "404.061474"
+   }
+  },
+  "32": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {},
+    {
+     "width": 200,
+     "height": 159
+    }
+   ],
+   "format": {
+    "duration": "316.056009"
+   }
+  },
+  "33": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {},
+    {
+     "width": 200,
+     "height": 159
+    }
+   ],
+   "format": {
+    "duration": "1068.220249"
+   }
+  },
+  "34": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {},
+    {
+     "width": 200,
+     "height": 159
+    }
+   ],
+   "format": {
+    "duration": "668.683129"
+   }
+  },
+  "35": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {},
+    {
+     "width": 200,
+     "height": 159
+    }
+   ],
+   "format": {
+    "duration": "625.410045"
+   }
+  },
+  "36": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {},
+    {
+     "width": 200,
+     "height": 159
+    }
+   ],
+   "format": {
+    "duration": "561.757937"
+   }
+  },
+  "37": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {},
+    {
+     "width": 200,
+     "height": 159
+    }
+   ],
+   "format": {
+    "duration": "734.215556"
+   }
+  },
+  "38": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {},
+    {
+     "width": 200,
+     "height": 159
+    }
+   ],
+   "format": {
+    "duration": "600.939864"
+   }
+  },
+  "39": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {},
+    {
+     "width": 200,
+     "height": 159
+    }
+   ],
+   "format": {
+    "duration": "963.351338"
+   }
+  },
+  "40": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {},
+    {
+     "width": 200,
+     "height": 159
+    }
+   ],
+   "format": {
+    "duration": "1044.504898"
+   }
+  },
+  "41": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {},
+    {
+     "width": 200,
+     "height": 159
+    }
+   ],
+   "format": {
+    "duration": "721.256077"
+   }
+  },
+  "42": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {},
+    {
+     "width": 200,
+     "height": 159
+    }
+   ],
+   "format": {
+    "duration": "674.269138"
+   }
+  },
+  "43": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {},
+    {
+     "width": 200,
+     "height": 159
+    }
+   ],
+   "format": {
+    "duration": "698.935873"
+   }
+  },
+  "44": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {},
+    {
+     "width": 200,
+     "height": 159
+    }
+   ],
+   "format": {
+    "duration": "306.343696"
+   }
+  },
+  "45": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {},
+    {
+     "width": 200,
+     "height": 159
+    }
+   ],
+   "format": {
+    "duration": "389.904354"
+   }
+  },
+  "46": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {},
+    {
+     "width": 200,
+     "height": 159
+    }
+   ],
+   "format": {
+    "duration": "523.955238"
+   }
+  },
+  "47": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {},
+    {
+     "width": 200,
+     "height": 159
+    }
+   ],
+   "format": {
+    "duration": "491.361134"
+   }
+  },
+  "48": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {},
+    {
+     "width": 200,
+     "height": 159
+    }
+   ],
+   "format": {
+    "duration": "445.702177"
+   }
+  },
+  "49": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {},
+    {
+     "width": 200,
+     "height": 159
+    }
+   ],
+   "format": {
+    "duration": "324.373991"
+   }
+  },
+  "50": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {},
+    {
+     "width": 200,
+     "height": 159
+    }
+   ],
+   "format": {
+    "duration": "334.467370"
+   }
+  },
+  "51": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {},
+    {
+     "width": 200,
+     "height": 159
+    }
+   ],
+   "format": {
+    "duration": "316.858118"
+   }
+  },
+  "52": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {},
+    {
+     "width": 200,
+     "height": 159
+    }
+   ],
+   "format": {
+    "duration": "287.422744"
+   }
+  },
+  "53": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {},
+    {
+     "width": 200,
+     "height": 159
+    }
+   ],
+   "format": {
+    "duration": "316.771474"
+   }
+  },
+  "54": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {},
+    {
+     "width": 200,
+     "height": 159
+    }
+   ],
+   "format": {
+    "duration": "314.608866"
+   }
+  },
+  "55": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {},
+    {
+     "width": 200,
+     "height": 159
+    }
+   ],
+   "format": {
+    "duration": "396.331043"
+   }
+  },
+  "56": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {},
+    {
+     "width": 200,
+     "height": 159
+    }
+   ],
+   "format": {
+    "duration": "389.054172"
+   }
+  },
+  "57": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {},
+    {
+     "width": 200,
+     "height": 159
+    }
+   ],
+   "format": {
+    "duration": "463.245941"
+   }
+  },
+  "58": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {},
+    {
+     "width": 200,
+     "height": 159
+    }
+   ],
+   "format": {
+    "duration": "393.308844"
+   }
+  },
+  "59": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {},
+    {
+     "width": 200,
+     "height": 159
+    }
+   ],
+   "format": {
+    "duration": "380.971497"
+   }
+  },
+  "60": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {},
+    {
+     "width": 200,
+     "height": 159
+    }
+   ],
+   "format": {
+    "duration": "301.803492"
+   }
+  },
+  "61": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {},
+    {
+     "width": 200,
+     "height": 159
+    }
+   ],
+   "format": {
+    "duration": "177.698231"
+   }
+  },
+  "62": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {},
+    {
+     "width": 200,
+     "height": 159
+    }
+   ],
+   "format": {
+    "duration": "153.088299"
+   }
+  },
+  "63": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {},
+    {
+     "width": 200,
+     "height": 159
+    }
+   ],
+   "format": {
+    "duration": "158.999501"
+   }
+  },
+  "64": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {},
+    {
+     "width": 200,
+     "height": 159
+    }
+   ],
+   "format": {
+    "duration": "208.641610"
+   }
+  },
+  "65": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {},
+    {
+     "width": 200,
+     "height": 159
+    }
+   ],
+   "format": {
+    "duration": "291.896190"
+   }
+  },
+  "66": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {},
+    {
+     "width": 200,
+     "height": 159
+    }
+   ],
+   "format": {
+    "duration": "251.208844"
+   }
+  },
+  "67": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {},
+    {
+     "width": 200,
+     "height": 159
+    }
+   ],
+   "format": {
+    "duration": "285.785578"
+   }
+  },
+  "68": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {},
+    {
+     "width": 200,
+     "height": 159
+    }
+   ],
+   "format": {
+    "duration": "288.220544"
+   }
+  },
+  "69": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {},
+    {
+     "width": 200,
+     "height": 159
+    }
+   ],
+   "format": {
+    "duration": "270.445193"
+   }
+  },
+  "70": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {},
+    {
+     "width": 200,
+     "height": 159
+    }
+   ],
+   "format": {
+    "duration": "230.734717"
+   }
+  },
+  "71": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {},
+    {
+     "width": 200,
+     "height": 159
+    }
+   ],
+   "format": {
+    "duration": "185.331088"
+   }
+  },
+  "72": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {},
+    {
+     "width": 200,
+     "height": 159
+    }
+   ],
+   "format": {
+    "duration": "205.461429"
+   }
+  },
+  "73": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {},
+    {
+     "width": 200,
+     "height": 159
+    }
+   ],
+   "format": {
+    "duration": "165.530771"
+   }
+  },
+  "74": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {},
+    {
+     "width": 200,
+     "height": 159
+    }
+   ],
+   "format": {
+    "duration": "204.603424"
+   }
+  },
+  "75": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {},
+    {
+     "width": 200,
+     "height": 159
+    }
+   ],
+   "format": {
+    "duration": "136.490272"
+   }
+  },
+  "76": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {},
+    {
+     "width": 200,
+     "height": 159
+    }
+   ],
+   "format": {
+    "duration": "209.091497"
+   }
+  },
+  "77": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {},
+    {
+     "width": 200,
+     "height": 159
+    }
+   ],
+   "format": {
+    "duration": "173.714898"
+   }
+  },
+  "78": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {},
+    {
+     "width": 200,
+     "height": 159
+    }
+   ],
+   "format": {
+    "duration": "164.239615"
+   }
+  },
+  "79": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {},
+    {
+     "width": 200,
+     "height": 159
+    }
+   ],
+   "format": {
+    "duration": "161.834694"
+   }
+  },
+  "80": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {},
+    {
+     "width": 200,
+     "height": 159
+    }
+   ],
+   "format": {
+    "duration": "129.362154"
+   }
+  },
+  "81": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {},
+    {
+     "width": 200,
+     "height": 159
+    }
+   ],
+   "format": {
+    "duration": "91.345533"
+   }
+  },
+  "82": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {},
+    {
+     "width": 200,
+     "height": 159
+    }
+   ],
+   "format": {
+    "duration": "68.641156"
+   }
+  },
+  "83": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {},
+    {
+     "width": 200,
+     "height": 159
+    }
+   ],
+   "format": {
+    "duration": "146.060431"
+   }
+  },
+  "84": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {},
+    {
+     "width": 200,
+     "height": 159
+    }
+   ],
+   "format": {
+    "duration": "96.625624"
+   }
+  },
+  "85": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {},
+    {
+     "width": 200,
+     "height": 159
+    }
+   ],
+   "format": {
+    "duration": "102.466712"
+   }
+  },
+  "86": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {},
+    {
+     "width": 200,
+     "height": 159
+    }
+   ],
+   "format": {
+    "duration": "59.433991"
+   }
+  },
+  "87": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {},
+    {
+     "width": 200,
+     "height": 159
+    }
+   ],
+   "format": {
+    "duration": "65.209093"
+   }
+  },
+  "88": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {},
+    {
+     "width": 200,
+     "height": 159
+    }
+   ],
+   "format": {
+    "duration": "88.144467"
+   }
+  },
+  "89": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {},
+    {
+     "width": 200,
+     "height": 159
+    }
+   ],
+   "format": {
+    "duration": "130.748186"
+   }
+  },
+  "90": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {},
+    {
+     "width": 200,
+     "height": 159
+    }
+   ],
+   "format": {
+    "duration": "77.221293"
+   }
+  },
+  "91": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {},
+    {
+     "width": 200,
+     "height": 159
+    }
+   ],
+   "format": {
+    "duration": "57.717959"
+   }
+  },
+  "92": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {},
+    {
+     "width": 200,
+     "height": 159
+    }
+   ],
+   "format": {
+    "duration": "70.621179"
+   }
+  },
+  "93": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {},
+    {
+     "width": 200,
+     "height": 159
+    }
+   ],
+   "format": {
+    "duration": "40.524671"
+   }
+  },
+  "94": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {},
+    {
+     "width": 200,
+     "height": 159
+    }
+   ],
+   "format": {
+    "duration": "25.476417"
+   }
+  },
+  "95": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {},
+    {
+     "width": 200,
+     "height": 159
+    }
+   ],
+   "format": {
+    "duration": "34.188571"
+   }
+  },
+  "96": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {},
+    {
+     "width": 200,
+     "height": 159
+    }
+   ],
+   "format": {
+    "duration": "65.209093"
+   }
+  },
+  "97": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {},
+    {
+     "width": 200,
+     "height": 159
+    }
+   ],
+   "format": {
+    "duration": "27.192449"
+   }
+  },
+  "98": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {},
+    {
+     "width": 200,
+     "height": 159
+    }
+   ],
+   "format": {
+    "duration": "85.075420"
+   }
+  },
+  "99": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {},
+    {
+     "width": 200,
+     "height": 159
+    }
+   ],
+   "format": {
+    "duration": "39.336667"
+   }
+  },
+  "100": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {},
+    {
+     "width": 200,
+     "height": 159
+    }
+   ],
+   "format": {
+    "duration": "42.636712"
+   }
+  },
+  "101": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {},
+    {
+     "width": 200,
+     "height": 159
+    }
+   ],
+   "format": {
+    "duration": "37.422630"
+   }
+  },
+  "102": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {},
+    {
+     "width": 200,
+     "height": 159
+    }
+   ],
+   "format": {
+    "duration": "31.548526"
+   }
+  },
+  "103": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {},
+    {
+     "width": 200,
+     "height": 159
+    }
+   ],
+   "format": {
+    "duration": "16.368277"
+   }
+  },
+  "104": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {},
+    {
+     "width": 200,
+     "height": 159
+    }
+   ],
+   "format": {
+    "duration": "31.614535"
+   }
+  },
+  "105": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {},
+    {
+     "width": 200,
+     "height": 159
+    }
+   ],
+   "format": {
+    "duration": "25.806440"
+   }
+  },
+  "106": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {},
+    {
+     "width": 200,
+     "height": 159
+    }
+   ],
+   "format": {
+    "duration": "21.252358"
+   }
+  },
+  "107": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {},
+    {
+     "width": 200,
+     "height": 159
+    }
+   ],
+   "format": {
+    "duration": "26.730454"
+   }
+  },
+  "108": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {},
+    {
+     "width": 200,
+     "height": 159
+    }
+   ],
+   "format": {
+    "duration": "12.804218"
+   }
+  },
+  "109": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {},
+    {
+     "width": 200,
+     "height": 159
+    }
+   ],
+   "format": {
+    "duration": "25.938435"
+   }
+  },
+  "110": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {},
+    {
+     "width": 200,
+     "height": 159
+    }
+   ],
+   "format": {
+    "duration": "20.130340"
+   }
+  },
+  "111": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {},
+    {
+     "width": 200,
+     "height": 159
+    }
+   ],
+   "format": {
+    "duration": "22.572381"
+   }
+  },
+  "112": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {},
+    {
+     "width": 200,
+     "height": 159
+    }
+   ],
+   "format": {
+    "duration": "12.635442"
+   }
+  },
+  "113": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {},
+    {
+     "width": 200,
+     "height": 159
+    }
+   ],
+   "format": {
+    "duration": "19.379773"
+   }
+  },
+  "114": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {},
+    {
+     "width": 200,
+     "height": 159
+    }
+   ],
+   "format": {
+    "duration": "22.914444"
+   }
+  }
+ },
+ "mixkit": {
+  "2179": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {
+     "width": 1920,
+     "height": 1080
+    }
+   ],
+   "format": {
+    "duration": "14.840000"
+   }
+  },
+  "4881": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {
+     "width": 1920,
+     "height": 1080
+    }
+   ],
+   "format": {
+    "duration": "23.123100"
+   }
+  },
+  "4148": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {
+     "width": 1920,
+     "height": 1080
+    }
+   ],
+   "format": {
+    "duration": "16.166667"
+   }
+  },
+  "523": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {
+     "width": 1920,
+     "height": 1080
+    }
+   ],
+   "format": {
+    "duration": "30.071708"
+   }
+  },
+  "50847": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {
+     "width": 1920,
+     "height": 1080
+    }
+   ],
+   "format": {
+    "duration": "23.732042"
+   }
+  },
+  "44373": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {
+     "width": 1920,
+     "height": 1080
+    }
+   ],
+   "format": {
+    "duration": "18.184833"
+   }
+  },
+  "4322": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {
+     "width": 1920,
+     "height": 1080
+    }
+   ],
+   "format": {
+    "duration": "12.166667"
+   }
+  },
+  "1168": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {
+     "width": 1080,
+     "height": 1920
+    }
+   ],
+   "format": {
+    "duration": "20.812458"
+   }
+  },
+  "1610": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {
+     "width": 1920,
+     "height": 1080
+    }
+   ],
+   "format": {
+    "duration": "30.000000"
+   }
+  },
+  "50564": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {
+     "width": 1920,
+     "height": 1080
+    }
+   ],
+   "format": {
+    "duration": "14.347667"
+   }
+  },
+  "4075": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {
+     "width": 1920,
+     "height": 1080
+    }
+   ],
+   "format": {
+    "duration": "23.120000"
+   }
+  },
+  "1090": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {
+     "width": 1920,
+     "height": 1080
+    }
+   ],
+   "format": {
+    "duration": "25.859167"
+   }
+  },
+  "2213": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {
+     "width": 1920,
+     "height": 1080
+    }
+   ],
+   "format": {
+    "duration": "15.015000"
+   }
+  },
+  "1692": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {
+     "width": 1920,
+     "height": 1080
+    }
+   ],
+   "format": {
+    "duration": "15.015000"
+   }
+  },
+  "4433": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {
+     "width": 1920,
+     "height": 1080
+    }
+   ],
+   "format": {
+    "duration": "43.760000"
+   }
+  },
+  "43609": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {
+     "width": 1920,
+     "height": 1080
+    }
+   ],
+   "format": {
+    "duration": "10.093417"
+   }
+  },
+  "1186": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {
+     "width": 1080,
+     "height": 1920
+    }
+   ],
+   "format": {
+    "duration": "20.458333"
+   }
+  },
+  "51502": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {
+     "width": 1080,
+     "height": 1920
+    }
+   ],
+   "format": {
+    "duration": "15.932583"
+   }
+  },
+  "526": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {
+     "width": 1920,
+     "height": 1080
+    }
+   ],
+   "format": {
+    "duration": "38.288250"
+   }
+  },
+  "3969": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {
+     "width": 1920,
+     "height": 1080
+    }
+   ],
+   "format": {
+    "duration": "20.020000"
+   }
+  },
+  "4124": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {
+     "width": 1920,
+     "height": 1080
+    }
+   ],
+   "format": {
+    "duration": "13.700000"
+   }
+  },
+  "51585": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {
+     "width": 1920,
+     "height": 1080
+    }
+   ],
+   "format": {
+    "duration": "22.397375"
+   }
+  },
+  "3000": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {
+     "width": 1920,
+     "height": 1080
+    }
+   ],
+   "format": {
+    "duration": "14.472792"
+   }
+  },
+  "51445": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {
+     "width": 1920,
+     "height": 1080
+    }
+   ],
+   "format": {
+    "duration": "21.312958"
+   }
+  },
+  "522": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {
+     "width": 1920,
+     "height": 1080
+    }
+   ],
+   "format": {
+    "duration": "35.577208"
+   }
+  },
+  "26108": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {
+     "width": 1920,
+     "height": 1080
+    }
+   ],
+   "format": {
+    "duration": "9.083333"
+   }
+  },
+  "4312": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {
+     "width": 1920,
+     "height": 1080
+    }
+   ],
+   "format": {
+    "duration": "7.800000"
+   }
+  },
+  "539": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {
+     "width": 1920,
+     "height": 1080
+    }
+   ],
+   "format": {
+    "duration": "31.708333"
+   }
+  },
+  "1173": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {
+     "width": 1080,
+     "height": 1920
+    }
+   ],
+   "format": {
+    "duration": "27.610917"
+   }
+  },
+  "5016": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {
+     "width": 1920,
+     "height": 1080
+    }
+   ],
+   "format": {
+    "duration": "8.975633"
+   }
+  },
+  "41378": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {
+     "width": 1920,
+     "height": 1080
+    }
+   ],
+   "format": {
+    "duration": "25.358667"
+   }
+  }
+ },
+ "kaz1": [
+  200,
+  "{{TextQuality|75%}}\n<pages index=\"Le Koran (traduction de Kazimirski).djvu\" from=1 to=2 fromsection=S1 tosection=S1 header=1 />\n<references />\n\n{{VersionsCoran|sourate=1}}"
+ ],
+ "kaz2": [
+  200,
+  "<pages index=\"Le Koran (traduction de Kazimirski).djvu\" from=2 to=42 fromsection=S2 header=1 />\n\n<references />\n\n\n{{VersionsCoran|sourate=2}}"
+ ],
+ "kaz112": [
+  200,
+  "{{TextQuality|75%}}\n<pages index=\"Le Koran (traduction de Kazimirski).djvu\" from=522 to=522 fromsection=S112 tosection=S112 header=1 />\n\n<references />\n\n{{VersionsCoran|sourate=112}}"
+ ]
+}
