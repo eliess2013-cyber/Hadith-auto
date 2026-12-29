@@ -14,10 +14,7 @@ jobs:
       - run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
           pip install -q requests numpy pillow
-          mkdir -p fonts_coran && cd fonts_coran
-          curl -sfLO https://raw.githubusercontent.com/google/fonts/main/ofl/scheherazadenew/ScheherazadeNew-Regular.ttf
-          curl -sfL -o CG.ttf "https://raw.githubusercontent.com/google/fonts/main/ofl/cormorantgaramond/CormorantGaramond%5Bwght%5D.ttf"
-          pip install -q fonttools && fonttools varLib.instancer CG.ttf wght=600 --update-name-table -o CormorantGaramond-SemiBold.ttf && rm CG.ttf; ls -la
+          which -a ffmpeg; pip install -q faster-whisper
       - run: grep -q verif coran/essai.txt && python coran/verif.py || true
       - run: for n in $(grep -oE '^[0-9]+$' coran/essai.txt); do python coran/sourate.py $n --out essai; done
       - if: always()
