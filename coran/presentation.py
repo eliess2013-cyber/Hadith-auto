@@ -23,7 +23,15 @@ if brouillon:  # voix gratuite, seulement pour contrôler la mise en page
         return mots
     mots = asyncio.run(f()); voix = W / "v.mp3"
 else:  # jamais de repli sur une autre voix : si les crédits manquent, on s'arrête
-    import eleven
+    import eleven, requests as _r
+    u = _r.get("https://api.elevenlabs.io/v1/user/subscription", headers={"xi-api-key": os.environ["ELEVENLABS_API_KEY"]}, timeout=60)
+    print("ElevenLabs :", u.status_code, {k: v for k, v in u.json().items() if k in ("tier", "character_count", "character_limit", "next_character_count_reset_unix", "status", "detail")})
+    _p = eleven.requests.post
+    def _post(*a, **k):
+        r = _p(*a, **k)
+        if not r.ok: print("Refus :", r.text[:400])
+        return r
+    eleven.requests.post = _post
     voix, mots, _, _ = eleven.synthesize({}, W, [("p", texte)])
 d = duree(voix)
 # sous-titres : les phrases du texte, réparties sur les mots horodatés
