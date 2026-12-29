@@ -1,0 +1,43 @@
+name: Coran - sourates
+on:
+  push:
+    branches: [coran]
+    paths: ["coran/sourates.txt"]
+permissions:
+  contents: write
+jobs:
+  liste:
+    runs-on: ubuntu-latest
+    outputs:
+      n: ${{ steps.l.outputs.n }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: l
+        run: |
+          echo "n=$(grep -oE '^[0-9]+$' coran/sourates.txt | paste -sd, | sed 's/.*/[&]/')" >> "$GITHUB_OUTPUT"
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release view coran >/dev/null 2>&1 || gh release create coran --prerelease --target coran --title "Coran - vidéos par sourate" --notes "Vidéos en attente de vérification et de publication."
+  video:
+    needs: liste
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        n: ${{ fromJSON(needs.liste.outputs.n) }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          pip install -q requests pillow
+      - run: python coran/sourate.py ${{ matrix.n }} --out out
+      - name: Planche de contrôle
+        run: |
+          f=$(ls out/*.mp4); d=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$f" | cut -d. -f1)
+          for i in $(seq 0 11); do /usr/bin/ffmpeg -y -v error -ss $((5 + i * (d - 12) / 11)) -i "$f" -frames:v 1 -vf scale=640:-2 out/p$(printf %02d $i).png; done
+          /usr/bin/ffmpeg -y -v error -framerate 1 -i out/p%02d.png -vf tile=3x4 -frames:v 1 out/planche-$(printf %03d ${{ matrix.n }}).jpg
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: ls -la out && gh release upload coran out/*.mp4 out/planche-*.jpg --clobber
