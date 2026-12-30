@@ -1,0 +1,28 @@
+name: Coran - miniatures
+on:
+  push:
+    branches: [coran]
+    paths: ["coran/miniatures.txt"]
+permissions:
+  contents: write
+jobs:
+  mini:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          pip install -q requests
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p out
+          if grep -q planche coran/miniatures.txt; then python coran/miniature.py --planche --out out; fi
+          grep -E '^[0-9]+ ' coran/miniatures.txt | while read n fond t; do python coran/miniature.py $n --fond $fond --t $t --out out </dev/null; done
+          ls out/miniature-*.jpg >/dev/null 2>&1 && gh release upload coran out/miniature-*.jpg --clobber || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: miniatures
+          path: out
+          retention-days: 1
