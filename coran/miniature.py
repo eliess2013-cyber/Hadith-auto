@@ -44,18 +44,18 @@ WrapStyle: 2
 ScaledBorderAndShadow: yes
 [V4+ Styles]
 Format: Name,Fontname,Fontsize,PrimaryColour,OutlineColour,BackColour,Bold,Alignment,BorderStyle,Outline,Shadow,MarginL,MarginR,MarginV,Encoding
-Style: H,Scheherazade New,{taille},&H00000000,&H50000000,&H00000000,0,5,1,14,0,0,0,0,-1
+Style: H,Scheherazade New,{taille},&H00000000,&H30000000,&H00000000,0,5,1,26,0,0,0,0,-1
 Style: A,Scheherazade New,{taille},&H00FFFFFF,&H00203040,&H80000000,0,5,1,3,4,0,0,0,-1
 Style: G,EB Garamond SemiBold,{tfr},&H008FE3FF,&H00102030,&H80000000,0,5,1,4,3,0,0,0,0
 [Events]
 Format: Layer,Start,End,Style,Text
-Dialogue: 0,0:00:00.00,0:01:00.00,H,{{\\pos(640,{yar})\\blur22}}{ar}
+Dialogue: 0,0:00:00.00,0:01:00.00,H,{{\\pos(640,{yar})\\blur34}}{ar}
 Dialogue: 1,0:00:00.00,0:01:00.00,A,{{\\pos(640,{yar})}}{ar}
 Dialogue: 1,0:00:00.00,0:01:00.00,G,{{\\pos(640,590)}}Sourate {a.n} · {fr}
 """, encoding="utf-8")
     d = out / f"miniature-{a.n:03d}.jpg"
     subprocess.run([FF, "-y", "-v", "warning", "-ss", a.t, "-i", src(a.fond), "-frames:v", "1", "-update", "1", "-vf",
-        "scale=1280:720:force_original_aspect_ratio=increase:flags=lanczos,crop=1280:720,eq=brightness=0.03:contrast=1.06:saturation=1.3,"
+        "scale=1312:738:force_original_aspect_ratio=increase:flags=lanczos,crop=1280:720,eq=brightness=0.03:contrast=1.06:saturation=1.3,"
         f"ass={ass}:shaping=complex:fontsdir=fonts_coran", "-q:v", "2", str(d)], check=True)
     print(d, d.stat().st_size)
 
