@@ -1,0 +1,17 @@
+name: Licences des images
+on:
+  push:
+    branches: [coran]
+    paths: ["outils/licences.py"]
+permissions:
+  contents: write
+jobs:
+  l:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests && python outils/licences.py
+      - run: |
+          git config user.name "hadith-bot"; git config user.email "hadith-bot@users.noreply.github.com"
+          git add outils && git commit -m "Licences vérifiées" && git pull -q --rebase origin refs/heads/coran && git push origin HEAD:refs/heads/coran
