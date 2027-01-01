@@ -1,0 +1,19 @@
+# Relit les textes des prochains jours : aucune voix, aucune vidéo, aucune publication, aucun crédit utilisé.
+name: Aperçu des textes
+on:
+  workflow_dispatch:
+  push:
+    branches: [anti-repetition]
+permissions:
+  contents: read
+jobs:
+  apercu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q -r requirements.txt
+      - run: python src/apercu.py 7

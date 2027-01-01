@@ -14,13 +14,13 @@ import hadiths  # noqa: E402
 import eleven  # noqa: E402
 import fonds  # noqa: E402
 import textes  # noqa: E402
+import variete  # noqa: E402
 import video  # noqa: E402
 import voice  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 PARIS = ZoneInfo("Europe/Paris")
 SLOTS = ["07:00", "12:00", "20:00"]
-HASHTAGS = "#hadith #islam #rappel #sunnah #islamfrance"
 DUREE_MINI = 62  # secondes : TikTok ne rémunère que les vidéos de plus d'une minute
 FONDS_PAR_VIDEO = 3
 NAMES = {"bukhari": "Al-Bukhârî", "muslim": "Muslim"}
@@ -34,25 +34,6 @@ def titre(h):
     """Titre sans guillemets orphelins aux extrémités."""
     t = h["title"].strip(" «»")
     return t.strip('" ') if t.count('"') % 2 else t
-
-
-def caption(h):
-    return (
-        f"{h['accroche']}\n\n"
-        f"« {titre(h)} » 🤍\n\n"
-        f"📖 {reference_line(h['sources'])}\n"
-        f"Source : HadeethEnc.com\n\n"
-        f"💬 {h['question']}\n"
-        f"➕ Abonne-toi : un nouveau hadith t'attend chaque jour.\n\n"
-        f"{HASHTAGS}"
-    )
-
-
-def yt_title(h):
-    t = titre(h)
-    if len(t) > 80:  # titre trop long : l'accroche d'abord, puis le début du hadith
-        t = f"{h['accroche']} « {t[:88 - len(h['accroche'])].rsplit(' ', 1)[0]}… »"
-    return f"{t} #shorts"[:100]
 
 
 def voix(h, work, parties):
@@ -80,17 +61,21 @@ def main():
     hist_path = ROOT / "data" / "backgrounds_history.json"
     history = json.loads(hist_path.read_text()) if hist_path.exists() else []
 
-    candidates = hadiths.pick(args.count * 3, used, seed=today.toordinal())
-    items, accroches, courtes = [], [], []
+    mem_path = ROOT / "data" / "recents.json"
+    mem = variete.charger(mem_path)
+    hadiths.completer_textes(mem["textes"], used)  # textes déjà publiés, pour repérer les doublons
+
+    candidates = hadiths.pick(args.count * 3, used, seed=today.toordinal(), publies=mem["textes"].values())
+    items, courtes = [], []
     while len(items) < args.count and (candidates or courtes):
         i = len(items)
-        n = today.toordinal() * 3 + i
         if candidates:
             h = candidates.pop(0)
             work = out / f"work{h['id']}"
-            h["accroche"] = textes.accroche(h, n, accroches)
-            h["question"] = textes.question(h, n)
-            parties = textes.plan(h, h["accroche"], h["question"] + " " + textes.abonne(n))
+            h["accroche"] = variete.accroche(h, mem)
+            h["question"] = variete.question(h, mem)
+            h["fin"] = variete.fin(mem)
+            parties = textes.plan(h, h["accroche"], h["question"] + " " + h["fin"])
             try:
                 son = voix(h, work, parties)
             except Exception as e:  # un hadith qui pose problème : on passe au suivant
@@ -117,8 +102,8 @@ def main():
         items.append({
             "video": f"{args.base_url}/{name}",
             "file": name,
-            "caption": caption(h),
-            "title": yt_title(h),
+            "caption": variete.legende(h, titre(h), reference_line(h["sources"]), h["fin"], mem["legendes"]),
+            "title": variete.titre_youtube(h),
             "scheduledFor": when.strftime("%Y-%m-%dT%H:%M:%S.000Z"),
             "hadith_id": h["id"],
             "source_url": h["url"],
@@ -126,7 +111,11 @@ def main():
             "background": ", ".join(noms),
         })
         used.append(h["id"])
-        accroches.append(h["accroche"])
+        mem["textes"][str(h["id"])] = h["title"]
+        mem["accroches"].append(h["accroche"])
+        mem["questions"].append(h["question"])
+        mem["fins"].append(h["fin"])
+        mem["legendes"] += 1
         print("TEXTE | " + " | ".join(f"[{p}] {t}" for p, t in parties) + f" | {noms}", flush=True)
         print(f"OK {name} ({total:.1f}s) – {h['title']}", flush=True)
 
@@ -135,6 +124,7 @@ def main():
     manifest = {"date": today.isoformat(), "items": items}
     (out / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
     hadiths.save_used(used_path, used)
+    variete.enregistrer(mem_path, mem)
     hist_path.write_text(json.dumps(history[-200:], indent=0))
 
 

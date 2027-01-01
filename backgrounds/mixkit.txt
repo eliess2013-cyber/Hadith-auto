@@ -11,3 +11,7 @@
 522 26108 4312
 539 1173 5016
 41378
+# Ajoutés et vérifiés un par un le 01/01/2027 (dunes, désert, océan, forêt, chameaux, collines)
+4149 4048 1086
+1088 28342 4285
+1183

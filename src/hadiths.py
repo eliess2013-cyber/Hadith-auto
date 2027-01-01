@@ -9,6 +9,7 @@ from pathlib import Path
 import requests
 
 import textes
+import variete
 
 API = "https://hadeethenc.com/api/v1"
 LANG = "fr"
@@ -138,7 +139,19 @@ def _parcourir(cats, rng, seen, essais=12):
                     break
 
 
-def pick(count, used_ids, seed=None):
+def completer_textes(textes_publies, used_ids):
+    """Ajoute le titre des hadiths publiés avant que ce suivi existe (une seule fois par hadith)."""
+    for hid in used_ids:
+        if str(hid) not in textes_publies:
+            try:
+                titre = _clean(_get("hadeeths/one/", language=LANG, id=hid).get("title"))
+            except Exception:
+                continue  # indisponible aujourd'hui : on réessaiera demain
+            textes_publies[str(hid)] = titre
+
+
+def pick(count, used_ids, seed=None, publies=()):
+    publies = list(publies)
     rng = random.Random(seed)
     seen = set(used_ids)
     relations, coeur = RELATIONS[:], COEUR[:]
@@ -155,6 +168,13 @@ def pick(count, used_ids, seed=None):
                 item = next(flux[source], None)
                 if item is None:
                     break
+                if any(variete.ressemble(item["title"], t) for t in publies):
+                    continue  # même hadith sous un autre numéro
+                publies.append(item["title"])
+                th = variete.theme(item["title"])
+                if th is not None and th in [variete.theme(c["title"]) for c in chosen[-2:]]:
+                    reserve.append(item)  # pas deux fois le même sujet dans la journée
+                    continue
                 if len(item["text"]) > IDEAL_HADITH_CHARS or not item["lecons"] or not textes.a_un_theme(item["title"], item["text"]):
                     reserve.append(item)  # correct, mais on cherche d'abord court et parlant
                     continue
