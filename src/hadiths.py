@@ -186,7 +186,9 @@ def pick(count, used_ids, seed=None, publies=()):
             if not reserve:
                 break
             reserve.sort(key=lambda x: (not textes.a_un_theme(x["title"], x["text"]), not x["lecons"]))
-            chosen.append(reserve.pop(0))
+            jour = [variete.theme(c["title"]) for c in chosen[-2:]]  # un autre sujet que dans la journée, si possible
+            k = next((j for j, x in enumerate(reserve) if variete.theme(x["title"]) not in jour), 0)
+            chosen.append(reserve.pop(k))
     if not chosen:
         raise RuntimeError("Aucun hadith trouvé")
     return chosen
