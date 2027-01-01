@@ -164,7 +164,7 @@ def pick(count, used_ids, seed=None, publies=()):
     # 7 h et 20 h : nos rapports avec les autres ; 12 h : le cœur. Les autres rubriques servent de secours.
     for i in range(count):
         for source in ("rca", "cra", "rca")[i % 3]:
-            for _ in range(14):
+            for _ in range(40):
                 item = next(flux[source], None)
                 if item is None:
                     break
@@ -185,7 +185,7 @@ def pick(count, used_ids, seed=None, publies=()):
         if len(chosen) <= i:
             if not reserve:
                 break
-            reserve.sort(key=lambda x: (not x["lecons"], not textes.a_un_theme(x["title"], x["text"])))
+            reserve.sort(key=lambda x: (not textes.a_un_theme(x["title"], x["text"]), not x["lecons"]))
             chosen.append(reserve.pop(0))
     if not chosen:
         raise RuntimeError("Aucun hadith trouvé")

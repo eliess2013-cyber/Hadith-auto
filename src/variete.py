@@ -14,7 +14,7 @@ SUJETS = [
     ("l'injustice", "#justice"), ("les parents", "#parents"), ("la fraternité", "#fraternite"),
     ("l'aumône", "#aumone"), ("le pardon", "#pardon"), ("la patience", "#patience"),
     ("l'intention", "#intention"), ("le jeûne", "#ramadan"), ("la prière", "#priere"),
-    ("les invocations", "#doua"),
+    ("les invocations", "#doua"), ("la famille", "#famille"), ("la gratitude", "#alhamdulillah"), ("le Coran", "#coran"),
 ]
 assert len(SUJETS) == len(textes.THEMES)
 
@@ -39,6 +39,9 @@ ACCROCHES = [
     ["Jeûner, ce n'est pas que la faim.", "Ta bouche jeûne, et ton cœur ?"],
     ["Cinq minutes qui changent ta journée.", "Tu pries vite ? Écoute ça."],
     ["Léger à dire, lourd dans la balance.", "Que dis-tu quand tout va mal ?"],
+    ["Prendre des nouvelles, c'est si dur ?", "Ta famille passe avant ou après ?"],
+    ["Ce repas, tu l'as remarqué ?", "On oublie souvent ce qu'on a."],
+    ["Peu de mots, et une vraie protection.", "Le Coran chez toi, il sert à quoi ?"],
 ]
 QUESTIONS = [
     "Quel mot t'a le plus touché ?", "À qui tu vas l'envoyer ?", "Qu'est-ce que tu changes dès aujourd'hui ?",
@@ -113,12 +116,15 @@ def titre_youtube(h, sans_ecoute=re.compile(r"\s*Écoute(?: ça| bien ça| ce ha
 def legende(h, titre, reference, fin_, k):
     """Quatre présentations qui tournent, avec des mots-clés liés au sujet."""
     t = theme(h["title"])
-    sujet, tag = SUJETS[t] if t is not None else ("la vie de tous les jours", "#sunnah")
+    sujet, tag = SUJETS[t] if t is not None else (None, "#rappel")
+    sur = f" sur {sujet}" if sujet else " à méditer"
+    # certains titres résument le hadith au lieu de le citer : pas de guillemets dans ce cas
+    cite = f"« {titre} »" if titre[:25].lower() in h["text"].lower() else titre
     source = f"{reference} (HadeethEnc.com)"
     corps = [
-        f"{h['accroche']}\n\n« {titre} »\n\n📖 {source}\n\n💬 {h['question']}\n{fin_}",
-        f"Un hadith sur {sujet}. 🤍\n\n« {titre} »\n{source}\n\n{h['question']} Réponds en commentaire.",
-        f"« {titre} »\n\n{h['accroche']}\n\nHadith authentique sur {sujet}. {source}\n\n{fin_}",
-        f"{h['question']}\n\nVoici un hadith sur {sujet} :\n« {titre} »\n\n📖 {source}\n{fin_}",
+        f"{h['accroche']}\n\n{cite}\n\n📖 {source}\n\n💬 {h['question']}\n{fin_}",
+        f"Un hadith{sur}. 🤍\n\n{cite}\n{source}\n\n{h['question']} Réponds en commentaire.",
+        f"{cite}\n\n{h['accroche']}\n\nHadith authentique{sur}. {source}\n\n{fin_}",
+        f"{h['question']}\n\nVoici un hadith{sur} :\n{cite}\n\n📖 {source}\n{fin_}",
     ][k % 4]
     return corps + "\n\n" + " ".join(["#hadith", "#islam", tag, ["#rappelislam", "#sunnah", "#prophetemuhammad"][k % 3]])

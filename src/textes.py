@@ -7,7 +7,7 @@ import re
 RELATIONS = [
     (r"querell|disput|pol[ée]mi", ["Tu veux toujours avoir raison ? Écoute.", "Avant ta prochaine dispute, écoute ça."],
      "Tu arrives à lâcher l'affaire, toi ?"),
-    (r"hypocri.*(?:ment|promet)|(?:ment|promet).*hypocri", ["Tu tiens toujours tes promesses ? Écoute.", "On t'a déjà menti ? Écoute ça."],
+    (r"hypocri.*\b(?:ment|promet)\b|\b(?:ment|promet)\b.*hypocri", ["Tu tiens toujours tes promesses ? Écoute.", "On t'a déjà menti ? Écoute ça."],
      "Laquelle est la plus dure à éviter ?"),
     (r"insult|injuri|outrag|grossi[èe]r", ["On t'a insulté ? Écoute avant de répondre.", "Quelqu'un te cherche ? Écoute ça d'abord."],
      "Et toi, tu réponds, ou tu laisses passer ?"),
@@ -48,12 +48,19 @@ THEMES = RELATIONS + [
      "Quelle prière est la plus dure pour toi ?"),
     (r"invocation|invoque|[ée]vocation|gloire et puret", ["Quelques mots peuvent changer ta journée.", "Tu fais des invocations ? Écoute ça."],
      "Quelle invocation tu dis le plus souvent ?"),
+    (r"liens? de parent|famille|enfants?\b", ["Ta famille, tu lui donnes du temps ?", "Il y a un proche que tu n'appelles plus ?"],
+     "Qui tu vas appeler aujourd'hui ?"),
+    (r"loue(?:r|nt)?\b|louange|remerci|reconnaiss|bouch[ée]e|\bmange", ["Tu as dit merci aujourd'hui ?", "Même un verre d'eau compte. Écoute."],
+     "Pour quoi tu remercies Allah aujourd'hui ?"),
+    (r"coran|sourate|versets?\b", ["Ton dernier verset, c'était quand ?", "Quelques versets, et ta nuit change."],
+     "Quelle sourate tu préfères ?"),
 ]
 # Règles juridiques ou sujets inadaptés à une vidéo de rappel d'une minute
 TECHNIQUE = re.compile(
     r"t[ée]t[ée]e|allait|menstru|coït|rapports? (?:intim|sexu|conjug)|sperme|divorc|r[ée]pudi|esclave|concubin|"
     r"fornic|adult[èe]re|lapid|fouet|amput|\btuer?\b|\btu[ée]s?\b|combat|guerre|butin|djihad|jihad|h[ée]rit|\bdot\b|"
-    r"juif|chr[ée]tien|m[ée]cr[ée]an|polyth[ée]|idol[âa]tr|innovat|r[ée]citation|obligatoire|usure|troqu|chameau|impuret|urin|excr[ée]ment|vendre|vendeur", re.I)
+    r"juif|chr[ée]tien|m[ée]cr[ée]an|polyth[ée]|idol[âa]tr|innovat|r[ée]citation|obligatoire|usure|troqu|chameau|impuret|urin|excr[ée]ment|vendre|vendeur|"
+    r"p[ée]nis|\bsexe|sexuel|s[ée]minal|s[ée]cr[ée]t(?:ait|ion)|voyant\b|devin|\btombe|ablution|ans[âa]r|repr[ée]sentation|affilier", re.I)
 
 
 def adapte(titre, texte):
